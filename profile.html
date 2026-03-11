@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Profile — EduAdvisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1623;--ink-soft:#1e3048;--slate:#3a4f66;--muted:#6b7e94;--faint:#a8b8c8;
+  --border:#dce4ee;--surface:#f4f7fb;--white:#ffffff;
+  --teal:#0a8f82;--teal-mid:#0db5a5;--teal-light:#e6f8f6;--teal-glow:rgba(10,143,130,.11);
+  --gold:#c9933a;--gold-dim:#b5821f;--gold-light:#fdf4e7;
+  --ruby:#c0392b;--ruby-light:#fff5f4;
+  --cobalt:#2563eb;--cobalt-light:#eff4ff;
+  --violet:#7c3aed;--violet-light:#f3eeff;
+  --emerald:#059669;--emerald-light:#ecfdf5;
+  --nav-h:64px;--foot-h:48px;
+  --r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:26px;
+  --shadow-xs:0 1px 4px rgba(11,22,35,.06);
+  --shadow-sm:0 2px 10px rgba(11,22,35,.08);
+  --shadow-md:0 6px 24px rgba(11,22,35,.10);
+  --shadow-lg:0 16px 56px rgba(11,22,35,.14);
+  --shadow-xl:0 24px 64px rgba(11,22,35,.18);
+  --font-d:'Cormorant Garamond',Georgia,serif;
+  --font-b:'Outfit',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+  --ink:#e8f0f8;--ink-soft:#c5d5e8;--slate:#8aa4bc;--muted:#607898;--faint:#4a6880;
+  --border:rgba(255,255,255,.09);--surface:#0c1520;--white:#101c2c;
+  --teal:#0ec4b0;--teal-mid:#13d9c4;--teal-light:rgba(14,196,176,.13);--teal-glow:rgba(14,196,176,.13);
+  --gold:#e8a838;--gold-dim:#c9912f;--gold-light:rgba(232,168,56,.1);
+  --ruby:#f05252;--ruby-light:rgba(240,82,82,.1);
+  --cobalt:#4f8ef7;--cobalt-light:rgba(79,142,247,.1);
+  --violet:#9b6dff;--violet-light:rgba(155,109,255,.1);
+  --emerald:#10b981;--emerald-light:rgba(16,185,129,.1);
+  --shadow-xs:0 1px 6px rgba(0,0,0,.35);--shadow-sm:0 3px 12px rgba(0,0,0,.4);
+  --shadow-md:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 18px 60px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--surface);color:var(--ink);min-height:100vh;padding-bottom:var(--foot-h);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:var(--font-b);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+
+/* ── NAV ── */
+.nav{height:var(--nav-h);background:var(--ink-soft);display:flex;align-items:center;padding:0 1.75rem;gap:.75rem;box-shadow:0 1px 0 rgba(255,255,255,.05),0 4px 24px rgba(0,0,0,.3);position:sticky;top:0;z-index:400;transition:background .25s;}
+[data-theme="dark"] .nav{background:#080f18;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:var(--r-sm);display:grid;place-items:center;font-size:17px;box-shadow:0 2px 10px rgba(10,143,130,.35);}
+.nav-wordmark{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:#fff;}
+.nav-wordmark em{font-style:normal;color:var(--teal-mid);}
+.nav-spacer{flex:1;}
+.nav-links{display:flex;align-items:center;gap:3px;}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:.82rem;font-weight:500;color:#8a9eb5;transition:all .2s;}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-link.active{color:var(--teal-mid);background:rgba(13,181,165,.1);}
+.theme-toggle{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:3px;gap:2px;}
+.theme-opt{width:28px;height:28px;border:none;background:transparent;border-radius:100px;display:grid;place-items:center;font-size:.82rem;cursor:pointer;transition:all .18s;color:#8a9eb5;}
+.theme-opt.active{background:rgba(255,255,255,.14);color:#fff;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);text-decoration:none;white-space:nowrap;}
+.btn:disabled{opacity:.5;pointer-events:none;}
+.btn-sm{padding:7px 15px;font-size:.8rem;}
+.btn-xs{padding:5px 11px;font-size:.74rem;}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(10,143,130,.25);}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:var(--gold-dim);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+.btn-danger{background:transparent;color:var(--ruby);border:1.5px solid rgba(192,57,43,.25);}
+.btn-danger:hover{background:var(--ruby-light);border-color:var(--ruby);}
+
+/* ── FORM ── */
+.lbl{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;}
+.ctrl{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;}
+.ctrl::placeholder{color:var(--faint);}
+.ctrl:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.ctrl:disabled{opacity:.55;background:var(--surface);}
+select.ctrl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7e94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;}
+.fg{margin-bottom:.9rem;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+@media(max-width:540px){.fg2{grid-template-columns:1fr;}}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-xs);transition:border-color .2s,box-shadow .2s;}
+.cp{padding:1.5rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--border);}
+.ch-left{display:flex;align-items:center;gap:11px;}
+.ci{width:35px;height:35px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.92rem;flex-shrink:0;}
+.ci.t{background:var(--teal-light);} .ci.g{background:var(--gold-light);} .ci.c{background:var(--cobalt-light);} .ci.v{background:var(--violet-light);} .ci.r{background:var(--ruby-light);} .ci.e{background:var(--emerald-light);}
+.ct{font-family:var(--font-d);font-size:1.05rem;font-weight:600;color:var(--ink);}
+.cs{font-size:.73rem;color:var(--muted);margin-top:1px;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(var(--foot-h)+14px);right:1.5rem;background:var(--ink-soft);color:#fff;padding:10px 16px;border-radius:var(--r-md);font-size:.82rem;box-shadow:var(--shadow-lg);border-left:3px solid var(--teal);transform:translateY(20px) scale(.97);opacity:0;transition:all .3s var(--ease);z-index:700;max-width:300px;pointer-events:none;}
+.toast.show{transform:translateY(0) scale(1);opacity:1;}
+
+/* ── FOOTER ── */
+.site-footer{position:fixed;bottom:0;left:0;right:0;height:var(--foot-h);z-index:300;background:var(--ink-soft);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:8px;}
+[data-theme="dark"] .site-footer{background:#080f18;}
+.site-footer span{color:#2e4259;font-size:.76rem;}
+.site-footer strong{color:#6a8aaa;font-weight:600;}
+.fdot{color:var(--teal);font-size:.42rem;vertical-align:middle;}
+
+/* ── PAGE LAYOUT ── */
+.page-wrap{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 3.5rem;}
+
+/* ── PROFILE HERO BANNER ── */
+.profile-hero{background:linear-gradient(130deg,var(--ink) 0%,var(--ink-soft) 55%,#153555 100%);border-radius:var(--r-xl);padding:0;margin-bottom:2rem;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);}
+.ph-cover{height:140px;background:linear-gradient(135deg,rgba(10,143,130,.35) 0%,rgba(201,147,58,.2) 50%,rgba(37,99,235,.2) 100%);position:relative;}
+.ph-cover-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.ph-cover-orb1{position:absolute;top:-60px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(10,143,130,.22) 0%,transparent 65%);border-radius:50%;}
+.ph-cover-orb2{position:absolute;bottom:-40px;left:8%;width:180px;height:180px;background:radial-gradient(circle,rgba(201,147,58,.15) 0%,transparent 65%);border-radius:50%;}
+.ph-body{padding:0 2rem 2rem;position:relative;}
+.ph-avatar-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem;transform:translateY(-36px);margin-bottom:.2rem;}
+.ph-avatar-wrap{position:relative;flex-shrink:0;}
+.ph-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:grid;place-items:center;font-size:2.5rem;font-weight:700;color:#fff;border:4px solid var(--ink-soft);box-shadow:0 4px 20px rgba(10,143,130,.4);}
+[data-theme="dark"] .ph-avatar{border-color:#080f18;}
+.ph-avatar-badge{position:absolute;bottom:4px;right:4px;width:26px;height:26px;background:var(--teal);border-radius:50%;border:2px solid var(--ink-soft);display:grid;place-items:center;font-size:.7rem;}
+[data-theme="dark"] .ph-avatar-badge{border-color:#080f18;}
+.ph-avatar-edit-btn{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.45);border:none;color:#fff;font-size:.8rem;opacity:0;transition:opacity .18s;display:grid;place-items:center;cursor:pointer;}
+.ph-avatar-wrap:hover .ph-avatar-edit-btn{opacity:1;}
+.ph-actions{display:flex;gap:9px;flex-wrap:wrap;padding-bottom:6px;}
+.ph-info{margin-top:.5rem;}
+.ph-name{font-family:var(--font-d);font-size:1.8rem;font-weight:700;color:#fff;line-height:1.15;margin-bottom:.2rem;}
+.ph-tagline{font-size:.87rem;color:#8a9eb5;margin-bottom:.8rem;}
+.ph-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.ph-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:100px;font-size:.74rem;font-weight:600;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#b0c4d8;}
+.ph-chip.teal{border-color:rgba(10,143,130,.35);background:rgba(10,143,130,.12);color:var(--teal-mid);}
+.ph-chip.gold{border-color:rgba(201,147,58,.3);background:rgba(201,147,58,.1);color:var(--gold);}
+
+/* ── TWO-COL LAYOUT ── */
+.profile-grid{display:grid;grid-template-columns:1fr 340px;gap:22px;}
+@media(max-width:900px){.profile-grid{grid-template-columns:1fr;}}
+.pg-left,.pg-right{display:flex;flex-direction:column;gap:22px;}
+
+/* ── EDIT FORM INLINE ── */
+.edit-section{padding:1.2rem;background:var(--surface);border-radius:var(--r-md);border:1px solid var(--border);display:none;animation:fadeUp .2s var(--ease);}
+.edit-section.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+.edit-divider{height:1px;background:var(--border);margin:1.1rem 0;}
+.field-group{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.field-group{grid-template-columns:1fr;}}
+
+/* ── STAT STRIP ── */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;}
+@media(max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+.stat-tile{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.2rem;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.stat-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--st-color,var(--teal));}
+.st-label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.35rem;}
+.st-val{font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1;}
+.st-sub{font-size:.7rem;color:var(--muted);margin-top:3px;}
+.st-icon{position:absolute;top:.85rem;right:.9rem;font-size:1.25rem;opacity:.25;}
+
+/* ── GPA CHART ── */
+.gpa-chart-wrap{position:relative;height:90px;margin-bottom:.5rem;}
+.gpa-chart-bars{display:flex;align-items:flex-end;gap:5px;height:100%;}
+.gpa-bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;}
+.gpa-bar-fill{border-radius:var(--r-xs) var(--r-xs) 0 0;transition:height .6s var(--ease);background:var(--teal);min-height:4px;width:100%;}
+.gpa-bar-fill.dim{background:var(--border);}
+.gpa-bar-fill.curr{background:linear-gradient(180deg,var(--teal-mid),var(--teal));}
+.gpa-bar-lbl{font-size:.6rem;color:var(--faint);white-space:nowrap;}
+.gpa-bar-val{font-size:.64rem;font-weight:700;color:var(--ink);line-height:1;}
+.chart-yaxis{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-right:6px;font-size:.6rem;color:var(--faint);height:90px;padding-bottom:18px;flex-shrink:0;}
+
+/* ── ACHIEVEMENTS ── */
+.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:480px){.achievement-grid{grid-template-columns:repeat(2,1fr);}}
+.ach{padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);text-align:center;transition:all .2s;}
+.ach:hover{border-color:rgba(10,143,130,.3);background:var(--teal-light);}
+.ach.locked{opacity:.45;filter:grayscale(1);}
+.ach-icon{font-size:1.6rem;margin-bottom:.35rem;}
+.ach-name{font-size:.74rem;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.ach-desc{font-size:.65rem;color:var(--muted);line-height:1.4;}
+
+/* ── ACTIVITY FEED ── */
+.activity-list{display:flex;flex-direction:column;gap:0;}
+.act-item{display:flex;align-items:flex-start;gap:12px;padding:.85rem 0;border-bottom:1px solid var(--border);}
+.act-item:last-child{border-bottom:none;}
+.act-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;margin-top:1px;}
+.act-body{flex:1;}
+.act-body strong{display:block;font-size:.83rem;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.act-body span{font-size:.74rem;color:var(--muted);}
+.act-time{font-size:.67rem;color:var(--faint);flex-shrink:0;margin-top:4px;}
+
+/* ── DEGREE PROGRESS ── */
+.deg-arc-wrap{display:flex;justify-content:center;margin:1rem 0 .5rem;}
+.deg-arc-inner{position:relative;width:130px;height:130px;}
+.deg-arc-inner svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.deg-arc-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.deg-arc-pct{font-family:var(--font-d);font-size:1.9rem;font-weight:700;color:var(--ink);line-height:1;}
+.deg-arc-sub{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
+.deg-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.85rem;}
+.deg-item{padding:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);text-align:center;}
+.deg-item span{display:block;font-family:var(--font-d);font-size:1.15rem;font-weight:700;}
+.deg-item small{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+
+/* ── SETTINGS TOGGLES ── */
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border);}
+.setting-row:last-child{border-bottom:none;}
+.setting-info strong{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.setting-info span{font-size:.74rem;color:var(--muted);}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;border-radius:100px;background:var(--border);transition:background .2s;cursor:pointer;}
+.toggle input:checked + .toggle-track{background:var(--teal);}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s;pointer-events:none;}
+.toggle input:checked ~ .toggle-thumb{transform:translateX(20px);}
+
+/* ── DANGER ZONE ── */
+.danger-zone{border:1px solid rgba(192,57,43,.2);border-radius:var(--r-lg);padding:1.4rem;background:var(--ruby-light);}
+[data-theme="dark"] .danger-zone{background:rgba(240,82,82,.06);}
+.dz-head{display:flex;align-items:center;gap:9px;margin-bottom:.7rem;}
+.dz-head h4{font-size:.9rem;font-weight:700;color:var(--ruby);}
+.dz-desc{font-size:.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.55;}
+.dz-actions{display:flex;gap:9px;flex-wrap:wrap;}
+
+/* ── PROGRESS BARS ── */
+.skill-list{display:flex;flex-direction:column;gap:.85rem;}
+.skill-row{display:flex;flex-direction:column;gap:5px;}
+.skill-meta{display:flex;justify-content:space-between;}
+.skill-name{font-size:.8rem;font-weight:600;color:var(--ink);}
+.skill-pct{font-size:.75rem;color:var(--muted);}
+.skill-bar{height:6px;background:var(--border);border-radius:100px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:100px;transition:width .8s var(--ease);}
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted);margin-bottom:1.75rem;}
+.breadcrumb a{color:var(--teal);font-weight:500;}
+.breadcrumb a:hover{text-decoration:underline;}
+.bc-sep{color:var(--faint);}
+
+/* SECTION HEADING */
+.section-head{display:flex;align-items:center;gap:9px;margin-bottom:1.5rem;}
+.section-head h2{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:var(--ink);}
+.section-head .sep{flex:1;height:1px;background:var(--border);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-emblem">🎓</div>
+    <span class="nav-wordmark">Edu<em>Advisor</em></span>
+  </a>
+  <div class="nav-spacer"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Dashboard</a>
+    <a class="nav-link" href="financialAid.html">Financial Aid</a>
+    <a class="nav-link active" href="profile.html">Profile</a>
+  </div>
+  <div class="theme-toggle">
+    <button class="theme-opt active" id="themeLightBtn" onclick="setTheme('light')" title="Light">☀️</button>
+    <button class="theme-opt" id="themeDarkBtn" onclick="setTheme('dark')" title="Dark">🌙</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">Dashboard</a>
+    <span class="bc-sep">›</span>
+    <span>My Profile</span>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="profile-hero">
+    <div class="ph-cover">
+      <div class="ph-cover-pattern"></div>
+      <div class="ph-cover-orb1"></div>
+      <div class="ph-cover-orb2"></div>
+    </div>
+    <div class="ph-body">
+      <div class="ph-avatar-row">
+        <div class="ph-avatar-wrap">
+          <div class="ph-avatar" id="heroAvatar">S</div>
+          <div class="ph-avatar-badge">✓</div>
+          <button class="ph-avatar-edit-btn" onclick="showToast('Avatar upload coming soon')">📷</button>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary btn-sm" onclick="toggleEditSection()">✏️ Edit Profile</button>
+          <a href="index.html" class="btn btn-sm" style="background:rgba(255,255,255,.08);color:#b0c4d8;border:1px solid rgba(255,255,255,.12);">← Dashboard</a>
+        </div>
+      </div>
+      <div class="ph-info">
+        <div class="ph-name" id="heroName">Welcome, Student</div>
+        <div class="ph-tagline" id="heroTagline">Academic Portal Member</div>
+        <div class="ph-chips">
+          <span class="ph-chip teal" id="chipMajor">📚 Major not set</span>
+          <span class="ph-chip gold" id="chipYear">🎓 Year not set</span>
+          <span class="ph-chip" id="chipEmail">✉ No email</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat Strip -->
+  <div class="stat-strip">
+    <div class="stat-tile" style="--st-color:var(--teal)">
+      <div class="st-icon">📊</div>
+      <div class="st-label">Cumulative GPA</div>
+      <div class="st-val" id="statGPA">—</div>
+      <div class="st-sub" id="statGPASub">No grades yet</div>
+    </div>
+    <div class="stat-tile" style="--st-color:var(--gold)">
+      <div class="st-icon">✅</div>
+      <div class="st-label">Credits Earned</div>
+      <div class="st-val" id="statCreds">0</div>
+      <div class="st-sub" id="statCredSub">of 120 required</div>
+    </div>
+    <div class="stat-tile" style="--st-color:var(--violet)">
+      <div class="st-icon">🎯</div>
+      <div class="st-label">Degree Progress</div>
+      <div class="st-val" id="statProg">0%</div>
+      <div class="st-sub" id="statProgSub">Keep going!</div>
+    </div>
+    <div class="stat-tile" style="--st-color:var(--emerald)">
+      <div class="st-icon">🏆</div>
+      <div class="st-label">Achievements</div>
+      <div class="st-val" id="statAch">0</div>
+      <div class="st-sub">earned so far</div>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- LEFT COLUMN -->
+    <div class="pg-left">
+
+      <!-- Edit Profile Form -->
+      <div class="card" id="editCard">
+        <div class="cp">
+          <div class="ch">
+            <div class="ch-left">
+              <div class="ci t">✏️</div>
+              <div><div class="ct">Edit Profile</div><div class="cs">Update your personal and academic info</div></div>
+            </div>
+            <button class="btn btn-outline btn-xs" onclick="toggleEditSection()">✕ Close</button>
+          </div>
+
+          <!-- Personal Info -->
+          <p class="lbl" style="color:var(--teal);margin-bottom:.8rem;">Personal Information</p>
+          <div class="field-group">
+            <div class="fg" style="margin:0"><label class="lbl">First Name</label><input class="ctrl" type="text" id="peFirst" placeholder="First name"></div>
+            <div class="fg" style="margin:0"><label class="lbl">Last Name</label><input class="ctrl" type="text" id="peLast" placeholder="Last name"></div>
+          </div>
+          <div style="margin-top:.9rem" class="fg"><label class="lbl">Display Name</label><input class="ctrl" type="text" id="peName" placeholder="How you want to be addressed"></div>
+          <div class="fg"><label class="lbl">Email Address</label><input class="ctrl" type="email" id="peEmail" placeholder="your@email.com"></div>
+          <div class="fg"><label class="lbl">Phone (optional)</label><input class="ctrl" type="tel" id="pePhone" placeholder="(703) 555-0100"></div>
+          <div class="fg"><label class="lbl">Bio (optional)</label><textarea class="ctrl" id="peBio" rows="2" placeholder="A short bio or note about your academic goals…" style="resize:vertical;min-height:62px;line-height:1.6;"></textarea></div>
+
+          <div class="edit-divider"></div>
+          <p class="lbl" style="color:var(--teal);margin-bottom:.8rem;">Academic Profile</p>
+          <div class="field-group">
+            <div class="fg" style="margin:0">
+              <label class="lbl">Major</label>
+              <select class="ctrl" id="peMajor">
+                <option value="">— Select —</option>
+                <option>Computer Science</option>
+                <option>Business Administration</option>
+                <option>Information Systems</option>
+                <option>Data Analytics Engineering</option>
+              </select>
+            </div>
+            <div class="fg" style="margin:0">
+              <label class="lbl">Year of Study</label>
+              <select class="ctrl" id="peYear">
+                <option value="Freshman">Freshman (Year 1)</option>
+                <option value="Sophomore">Sophomore (Year 2)</option>
+                <option value="Junior">Junior (Year 3)</option>
+                <option value="Senior">Senior (Year 4)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:.9rem" class="fg">
+            <label class="lbl">Expected Graduation</label>
+            <select class="ctrl" id="peGrad">
+              <option value="">— Select —</option>
+              <option>Spring 2026</option><option>Fall 2026</option>
+              <option>Spring 2027</option><option>Fall 2027</option>
+              <option>Spring 2028</option><option>Fall 2028</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="fg" style="margin:0">
+              <label class="lbl">Student ID</label>
+              <input class="ctrl" type="text" id="peStudentId" placeholder="e.g. G01234567">
+            </div>
+            <div class="fg" style="margin:0">
+              <label class="lbl">GPA Goal</label>
+              <select class="ctrl" id="peGpaGoal">
+                <option value="">— Select —</option>
+                <option value="3.8">3.8+ (Highest Honors)</option>
+                <option value="3.5">3.5+ (Dean's List)</option>
+                <option value="3.0">3.0+ (Good Standing)</option>
+                <option value="2.7">2.7+ (Maintain Status)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveProfile()">💾 Save Changes</button>
+            <button class="btn btn-outline" onclick="toggleEditSection()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPA History Chart -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci c">📈</div>
+            <div><div class="ct">GPA History</div><div class="cs">Semester-by-semester performance</div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:0;">
+          <div class="chart-yaxis" id="chartYAxis">
+            <span>4.0</span><span>3.0</span><span>2.0</span><span>1.0</span>
+          </div>
+          <div class="gpa-chart-wrap" style="flex:1">
+            <div class="gpa-chart-bars" id="gpaChartBars"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.7rem;">
+          <div style="display:flex;gap:12px;">
+            <span style="font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:var(--teal);display:inline-block"></span>GPA</span>
+            <span style="font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block"></span>Goal</span>
+          </div>
+          <div style="font-size:.72rem;color:var(--muted)" id="gpaChartNote"></div>
+        </div>
+      </div></div>
+
+      <!-- Course Grades Log -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci g">📋</div>
+            <div><div class="ct">Course History</div><div class="cs">All logged grades</div></div>
+          </div>
+          <button class="btn btn-outline btn-xs" onclick="clearGrades()">Clear All</button>
+        </div>
+        <div id="fullGradeLog" style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;"></div>
+      </div></div>
+
+      <!-- Skills & Focus Areas -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci v">⚡</div>
+            <div><div class="ct">Skills & Focus Areas</div><div class="cs">Based on your major and year</div></div>
+          </div>
+        </div>
+        <div class="skill-list" id="skillList"></div>
+      </div></div>
+
+    </div><!-- /pg-left -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="pg-right">
+
+      <!-- Academic Overview -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci t">🎓</div>
+            <div><div class="ct">Academic Overview</div><div class="cs">Your degree at a glance</div></div>
+          </div>
+        </div>
+        <div class="deg-arc-wrap">
+          <div class="deg-arc-inner">
+            <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="65" cy="65" r="54" stroke="var(--border)" stroke-width="10"/>
+              <circle cx="65" cy="65" r="54" stroke="var(--teal)" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="339.3" id="degArcFill"
+                stroke-dashoffset="339.3" style="transition:stroke-dashoffset 1s var(--ease)"/>
+            </svg>
+            <div class="deg-arc-label">
+              <div class="deg-arc-pct" id="degArcPct">0%</div>
+              <div class="deg-arc-sub">Complete</div>
+            </div>
+          </div>
+        </div>
+        <div class="deg-breakdown">
+          <div class="deg-item"><span id="degEarned" style="color:var(--teal)">0</span><small>Credits Earned</small></div>
+          <div class="deg-item"><span id="degLeft" style="color:var(--gold)">120</span><small>Remaining</small></div>
+          <div class="deg-item"><span style="color:var(--violet)">120</span><small>Required</small></div>
+          <div class="deg-item"><span id="degGrad" style="color:var(--emerald)">—</span><small>Graduation</small></div>
+        </div>
+      </div></div>
+
+      <!-- Achievements -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci g">🏆</div>
+            <div><div class="ct">Achievements</div><div class="cs">Milestones unlocked</div></div>
+          </div>
+        </div>
+        <div class="achievement-grid" id="achieveGrid"></div>
+      </div></div>
+
+      <!-- Recent Activity -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci e">🕐</div>
+            <div><div class="ct">Recent Activity</div><div class="cs">Your latest actions</div></div>
+          </div>
+        </div>
+        <div class="activity-list" id="activityList"></div>
+      </div></div>
+
+      <!-- Preferences & Settings -->
+      <div class="card"><div class="cp">
+        <div class="ch">
+          <div class="ch-left">
+            <div class="ci c">⚙️</div>
+            <div><div class="ct">Preferences</div><div class="cs">Notifications &amp; display</div></div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info"><strong>Email Notifications</strong><span>Deadline reminders and announcements</span></div>
+          <label class="toggle"><input type="checkbox" id="tog1" checked onchange="savePref('notifEmail',this.checked)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info"><strong>GPA Alerts</strong><span>Notify when GPA changes significantly</span></div>
+          <label class="toggle"><input type="checkbox" id="tog2" checked onchange="savePref('notifGPA',this.checked)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info"><strong>Dark Mode</strong><span>Toggle light / dark theme</span></div>
+          <label class="toggle"><input type="checkbox" id="tog3" onchange="setTheme(this.checked?'dark':'light')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info"><strong>Show Degree Arc</strong><span>Display circular progress on profile</span></div>
+          <label class="toggle"><input type="checkbox" id="tog4" checked onchange="savePref('showArc',this.checked)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+      </div></div>
+
+      <!-- Danger Zone -->
+      <div class="danger-zone">
+        <div class="dz-head">⚠️ <h4>Danger Zone</h4></div>
+        <div class="dz-desc">These actions are irreversible. Please be absolutely certain before proceeding.</div>
+        <div class="dz-actions">
+          <button class="btn btn-danger btn-sm" onclick="confirmClearGrades()">🗑 Clear GPA Data</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmLogout()">↩ Sign Out</button>
+        </div>
+      </div>
+
+    </div><!-- /pg-right -->
+  </div><!-- /profile-grid -->
+</div><!-- /page-wrap -->
+
+<div class="toast" id="toast"></div>
+<footer class="site-footer">
+  <span>© 2026</span><span class="fdot">●</span><strong>EduAdvisor</strong><span class="fdot">●</span><span>All rights reserved.</span>
+</footer>
+
+<script>
+/* ══ THEME ══ */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('ea_theme',t);
+  document.getElementById('themeLightBtn').classList.toggle('active',t==='light');
+  document.getElementById('themeDarkBtn').classList.toggle('active',t==='dark');
+  const tog3=document.getElementById('tog3');
+  if(tog3)tog3.checked=t==='dark';
+}
+(function(){const t=localStorage.getItem('ea_theme')||'light';setTheme(t);})();
+
+/* ══ TOAST ══ */
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show';
+  if(type==='err')t.style.borderLeftColor='var(--ruby)';
+  else t.style.borderLeftColor='var(--teal)';
+  clearTimeout(t._to);t._to=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* ══ EDIT SECTION ══ */
+let editOpen=false;
+function toggleEditSection(){
+  editOpen=!editOpen;
+  const card=document.getElementById('editCard');
+  if(editOpen){
+    card.style.display='block';
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+    populateEditForm();
+  } else {
+    card.style.display='none';
+  }
+}
+
+/* ══ DATA ══ */
+function getData(){
+  return {
+    name: localStorage.getItem('username')||'',
+    email: localStorage.getItem('userEmail')||'',
+    major: localStorage.getItem('userMajor')||'',
+    year: localStorage.getItem('userYear')||'Freshman',
+    phone: localStorage.getItem('userPhone')||'',
+    bio: localStorage.getItem('userBio')||'',
+    studentId: localStorage.getItem('userStudentId')||'',
+    gpaGoal: localStorage.getItem('userGpaGoal')||'',
+    grad: localStorage.getItem('userGrad')||'',
+    firstName: localStorage.getItem('userFirst')||'',
+    lastName: localStorage.getItem('userLast')||'',
+  };
+}
+
+function populateEditForm(){
+  const d=getData();
+  document.getElementById('peName').value=d.name;
+  document.getElementById('peEmail').value=d.email;
+  document.getElementById('peMajor').value=d.major;
+  document.getElementById('peYear').value=d.year;
+  document.getElementById('pePhone').value=d.phone;
+  document.getElementById('peBio').value=d.bio;
+  document.getElementById('peStudentId').value=d.studentId;
+  document.getElementById('peGpaGoal').value=d.gpaGoal;
+  document.getElementById('peGrad').value=d.grad;
+  document.getElementById('peFirst').value=d.firstName;
+  document.getElementById('peLast').value=d.lastName;
+}
+
+function saveProfile(){
+  const name=document.getElementById('peName').value.trim();
+  if(!name){showToast('Display name is required.','err');return;}
+  localStorage.setItem('username',name);
+  localStorage.setItem('userEmail',document.getElementById('peEmail').value.trim());
+  localStorage.setItem('userMajor',document.getElementById('peMajor').value);
+  localStorage.setItem('userYear',document.getElementById('peYear').value);
+  localStorage.setItem('userPhone',document.getElementById('pePhone').value.trim());
+  localStorage.setItem('userBio',document.getElementById('peBio').value.trim());
+  localStorage.setItem('userStudentId',document.getElementById('peStudentId').value.trim());
+  localStorage.setItem('userGpaGoal',document.getElementById('peGpaGoal').value);
+  localStorage.setItem('userGrad',document.getElementById('peGrad').value);
+  localStorage.setItem('userFirst',document.getElementById('peFirst').value.trim());
+  localStorage.setItem('userLast',document.getElementById('peLast').value.trim());
+  showToast('✓ Profile saved successfully');
+  toggleEditSection();
+  renderProfile();
+}
+
+function savePref(key,val){
+  localStorage.setItem('pref_'+key,val?'1':'0');
+  showToast('✓ Preference saved');
+}
+
+/* ══ RENDER HERO ══ */
+function renderProfile(){
+  const d=getData();
+  const init=(d.name[0]||'S').toUpperCase();
+  document.getElementById('heroAvatar').textContent=init;
+  document.getElementById('heroName').textContent=d.name||'Welcome, Student';
+  const yearMap={Freshman:'Year 1 · Freshman',Sophomore:'Year 2 · Sophomore',Junior:'Year 3 · Junior',Senior:'Year 4 · Senior'};
+  document.getElementById('heroTagline').textContent=(d.major?d.major+' · ':'')+( yearMap[d.year]||d.year||'Academic Portal Member');
+  document.getElementById('chipMajor').textContent='📚 '+(d.major||'Major not set');
+  document.getElementById('chipYear').textContent='🎓 '+(d.year||'Year not set');
+  document.getElementById('chipEmail').textContent='✉ '+(d.email||'No email');
+  if(d.grad)document.getElementById('degGrad').textContent=d.grad.split(' ')[0].slice(0,3)+' \''+d.grad.split(' ')[1]?.slice(-2);
+}
+
+/* ══ STATS ══ */
+function renderStats(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  const creds=parseInt(localStorage.getItem('edu_creds'))||0;
+  const pct=Math.min(Math.round(creds/120*100),100);
+
+  if(grades.length){
+    const pts=grades.reduce((s,g)=>s+g.grade*g.cr,0);
+    const cr=grades.reduce((s,g)=>s+g.cr,0);
+    const gpa=(pts/cr).toFixed(2);
+    document.getElementById('statGPA').textContent=gpa;
+    const goal=localStorage.getItem('userGpaGoal');
+    document.getElementById('statGPASub').textContent=goal?`Goal: ${goal}`:(parseFloat(gpa)>=3.5?"Dean's List range":parseFloat(gpa)>=3.0?'Good standing':'Keep improving');
+  }
+  document.getElementById('statCreds').textContent=creds;
+  document.getElementById('statCredSub').textContent=`${Math.max(0,120-creds)} credits remaining`;
+  document.getElementById('statProg').textContent=pct+'%';
+  document.getElementById('statProgSub').textContent=pct>=75?'Almost there!':pct>=50?'Halfway there!':pct>=25?'Good progress!':'Keep going!';
+
+  // achievements count
+  const ach=calcAchievements(grades,creds);
+  document.getElementById('statAch').textContent=ach.filter(a=>a.unlocked).length;
+
+  // degree arc
+  const circumference=339.3;
+  document.getElementById('degArcFill').style.strokeDashoffset=circumference-(circumference*pct/100);
+  document.getElementById('degArcPct').textContent=pct+'%';
+  document.getElementById('degEarned').textContent=creds;
+  document.getElementById('degLeft').textContent=Math.max(0,120-creds);
+}
+
+/* ══ GRADE LOG ══ */
+function renderFullGradeLog(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  const el=document.getElementById('fullGradeLog');
+  if(!grades.length){el.innerHTML='<p style="text-align:center;font-size:.8rem;color:var(--muted);padding:1.5rem 0">No courses logged yet. Add grades from the <a href="index.html" style="color:var(--teal)">Dashboard</a>.</p>';return;}
+  const gpaCols=['#e74c3c','#e67e22','#f1c40f','#27ae60','#16a085'];
+  el.innerHTML=grades.slice().reverse().map((g,i)=>{
+    const pct=g.grade/4;
+    const barColor=g.grade>=3.5?'var(--teal)':g.grade>=3?'var(--cobalt)':g.grade>=2?'var(--gold)':'var(--ruby)';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:.65rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);">
+      <div style="width:28px;height:28px;border-radius:50%;background:${barColor};display:grid;place-items:center;font-size:.68rem;font-weight:700;color:#fff;flex-shrink:0">${g.gradeStr}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.82rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.name}</div>
+        <div style="height:4px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden"><div style="height:100%;width:${pct*100}%;background:${barColor};border-radius:2px;transition:width .5s var(--ease)"></div></div>
+      </div>
+      <span style="font-size:.71rem;color:var(--muted);flex-shrink:0">${g.cr} cr</span>
+      <span style="font-size:.78rem;font-weight:700;color:${barColor};flex-shrink:0">${g.grade.toFixed(1)}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ══ GPA CHART ══ */
+function renderGPAChart(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  const goal=parseFloat(localStorage.getItem('userGpaGoal'))||3.5;
+  const container=document.getElementById('gpaChartBars');
+  if(!grades.length){container.innerHTML='<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--faint);height:100%">Add grades to see your GPA chart</div>';document.getElementById('gpaChartNote').textContent='';return;}
+
+  // Create mock semester groupings (chunk by 3 courses)
+  const semesters=[];
+  const chunk=3;
+  for(let i=0;i<grades.length;i+=chunk){
+    const slice=grades.slice(i,i+chunk);
+    const pts=slice.reduce((s,g)=>s+g.grade*g.cr,0);
+    const cr=slice.reduce((s,g)=>s+g.cr,0);
+    semesters.push({gpa:pts/cr,label:`Sem ${Math.floor(i/chunk)+1}`});
+  }
+
+  const maxGPA=4;
+  container.innerHTML=semesters.map((s,i)=>{
+    const h=(s.gpa/maxGPA*100);
+    const isCurr=i===semesters.length-1;
+    const goalH=(goal/maxGPA*100);
+    return `<div class="gpa-bar-item">
+      <div class="gpa-bar-val">${s.gpa.toFixed(1)}</div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;width:100%;position:relative">
+        <div style="position:absolute;bottom:${goalH}%;left:0;right:0;border-top:1px dashed var(--gold);opacity:.5;pointer-events:none"></div>
+        <div class="gpa-bar-fill ${isCurr?'curr':''}" style="height:${h}%"></div>
+      </div>
+      <div class="gpa-bar-lbl">${s.label}</div>
+    </div>`;
+  }).join('');
+
+  const curr=semesters[semesters.length-1];
+  document.getElementById('gpaChartNote').textContent=`Current: ${curr.gpa.toFixed(2)} · Goal: ${goal}`;
+}
+
+/* ══ ACHIEVEMENTS ══ */
+const ACHIEVEMENTS=[
+  {id:'firstgrade',icon:'⭐',name:'First Step',desc:'Logged your first grade',check:(g,c)=>g.length>=1},
+  {id:'deanslist',icon:'🏅',name:"Dean's List",desc:'GPA above 3.5',check:(g,c)=>{if(!g.length)return false;const pts=g.reduce((s,x)=>s+x.grade*x.cr,0);const cr=g.reduce((s,x)=>s+x.cr,0);return pts/cr>=3.5;}},
+  {id:'perfectgpa',icon:'💎',name:'Perfect GPA',desc:'Achieved 4.0 GPA',check:(g,c)=>{if(!g.length)return false;const pts=g.reduce((s,x)=>s+x.grade*x.cr,0);const cr=g.reduce((s,x)=>s+x.cr,0);return pts/cr>=4.0;}},
+  {id:'tenplus',icon:'📚',name:'Avid Learner',desc:'Logged 10+ courses',check:(g,c)=>g.length>=10},
+  {id:'halfway',icon:'🎯',name:'Halfway There',desc:'50%+ degree progress',check:(g,c)=>c>=60},
+  {id:'almostdone',icon:'🏁',name:'Almost Done',desc:'75%+ degree progress',check:(g,c)=>c>=90},
+];
+function calcAchievements(grades,creds){
+  return ACHIEVEMENTS.map(a=>({...a,unlocked:a.check(grades,creds)}));
+}
+function renderAchievements(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  const creds=parseInt(localStorage.getItem('edu_creds'))||0;
+  const list=calcAchievements(grades,creds);
+  document.getElementById('achieveGrid').innerHTML=list.map(a=>`
+    <div class="ach ${a.unlocked?'':'locked'}" title="${a.unlocked?'Unlocked':'Locked: '+a.desc}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+    </div>`).join('');
+}
+
+/* ══ ACTIVITY FEED ══ */
+function renderActivity(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  const name=localStorage.getItem('username')||'Student';
+  const major=localStorage.getItem('userMajor')||'';
+  const activities=[];
+
+  if(grades.length){
+    const last=grades[grades.length-1];
+    activities.push({icon:'📊',bg:'var(--teal-light)',text:`Added grade: <strong>${last.name}</strong> — ${last.gradeStr}`,time:'Recently'});
+  }
+  activities.push({icon:'👤',bg:'var(--cobalt-light)',text:`Profile updated for <strong>${name}</strong>`,time:'This session'});
+  if(major)activities.push({icon:'🎓',bg:'var(--violet-light)',text:`Major set to <strong>${major}</strong>`,time:'Profile setup'});
+  activities.push({icon:'🔑',bg:'var(--gold-light)',text:'Signed in to EduAdvisor',time:'Today'});
+  activities.push({icon:'🌱',bg:'var(--emerald-light)',text:'Account created successfully',time:'Account created'});
+
+  document.getElementById('activityList').innerHTML=activities.slice(0,5).map(a=>`
+    <div class="act-item">
+      <div class="act-dot" style="background:${a.bg}">${a.icon}</div>
+      <div class="act-body"><strong>${a.text}</strong><span></span></div>
+      <div class="act-time">${a.time}</div>
+    </div>`).join('');
+}
+
+/* ══ SKILLS ══ */
+const SKILL_MAP={
+  'Computer Science':[
+    {name:'Programming (Python/Java)',pct:78,color:'var(--teal)'},
+    {name:'Data Structures & Algorithms',pct:62,color:'var(--cobalt)'},
+    {name:'Systems & Architecture',pct:45,color:'var(--violet)'},
+    {name:'Software Engineering',pct:55,color:'var(--gold)'},
+  ],
+  'Business Administration':[
+    {name:'Financial Analysis',pct:70,color:'var(--gold)'},
+    {name:'Strategic Management',pct:60,color:'var(--teal)'},
+    {name:'Marketing Principles',pct:65,color:'var(--cobalt)'},
+    {name:'Organizational Behavior',pct:55,color:'var(--violet)'},
+  ],
+  'Information Systems':[
+    {name:'Database Management (SQL)',pct:72,color:'var(--teal)'},
+    {name:'Network Security',pct:50,color:'var(--ruby)'},
+    {name:'IT Project Management',pct:60,color:'var(--cobalt)'},
+    {name:'Business Analysis',pct:65,color:'var(--gold)'},
+  ],
+  'Data Analytics Engineering':[
+    {name:'Python & pandas',pct:80,color:'var(--teal)'},
+    {name:'Machine Learning',pct:55,color:'var(--cobalt)'},
+    {name:'Data Visualization',pct:68,color:'var(--gold)'},
+    {name:'SQL & Data Pipelines',pct:72,color:'var(--violet)'},
+  ],
+};
+function renderSkills(){
+  const major=localStorage.getItem('userMajor')||'';
+  const skills=SKILL_MAP[major]||[
+    {name:'Study Planning',pct:60,color:'var(--teal)'},
+    {name:'GPA Management',pct:50,color:'var(--gold)'},
+    {name:'Time Management',pct:55,color:'var(--cobalt)'},
+    {name:'Academic Research',pct:45,color:'var(--violet)'},
+  ];
+  const el=document.getElementById('skillList');
+  el.innerHTML=skills.map(s=>`
+    <div class="skill-row">
+      <div class="skill-meta">
+        <span class="skill-name">${s.name}</span>
+        <span class="skill-pct">${s.pct}%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div>
+    </div>`).join('');
+  // Animate bars
+  setTimeout(()=>{
+    el.querySelectorAll('.skill-fill').forEach(b=>{
+      b.style.width=b.dataset.target+'%';
+    });
+  },100);
+}
+
+/* ══ ACTIONS ══ */
+function clearGrades(){
+  const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+  if(!grades.length){showToast('No grades to clear.','err');return;}
+  renderFullGradeLog();renderGPAChart();renderStats();renderAchievements();
+  showToast('Grades cleared.');
+}
+function confirmClearGrades(){
+  if(!confirm('Delete all saved GPA data? This cannot be undone.'))return;
+  localStorage.removeItem('edu_grades');
+  renderFullGradeLog();renderGPAChart();renderStats();renderAchievements();renderActivity();
+  showToast('✓ GPA data cleared');
+}
+function confirmLogout(){
+  if(!confirm('Sign out of EduAdvisor?'))return;
+  localStorage.removeItem('loggedIn');localStorage.removeItem('username');
+  window.location.href='login.html';
+}
+
+/* ══ GUARD ══ */
+function checkAuth(){
+  if(localStorage.getItem('loggedIn')!=='true'){
+    window.location.href='login.html';return false;
+  }
+  return true;
+}
+
+/* ══ PREFS ══ */
+function loadPrefs(){
+  const tog3=document.getElementById('tog3');
+  if(tog3)tog3.checked=localStorage.getItem('ea_theme')==='dark';
+  ['notifEmail','notifGPA','showArc'].forEach((key,i)=>{
+    const tog=document.getElementById('tog'+(i+1));
+    if(tog){const v=localStorage.getItem('pref_'+key);if(v!==null)tog.checked=v==='1';}
+  });
+}
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded',function(){
+  if(!checkAuth())return;
+  // Default editCard hidden
+  document.getElementById('editCard').style.display='none';
+  renderProfile();
+  renderStats();
+  renderFullGradeLog();
+  renderGPAChart();
+  renderAchievements();
+  renderActivity();
+  renderSkills();
+  loadPrefs();
+  // Sync creds from dashboard if available
+  const storedCreds=localStorage.getItem('edu_creds');
+  if(!storedCreds){
+    // Try to infer from grades
+    const grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+    if(grades.length){
+      const total=grades.reduce((s,g)=>s+g.cr,0);
+      localStorage.setItem('edu_creds',total);
+    }
+  }
+});
+</script>
+</body>
+</html>

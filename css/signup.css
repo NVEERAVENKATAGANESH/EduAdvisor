@@ -1,0 +1,55 @@
+/* ============================================================
+   EduAdvisor — signup.css
+   ============================================================ */
+
+/* Signup side panel gold accent */
+.side h2 em { color: var(--gold); }
+.side-orb2 {
+    bottom: -60px; left: -40px;
+    width: 240px; height: 240px;
+}
+.side-logo { margin-bottom: 2.8rem; }
+.side p { margin-bottom: 2.2rem; }
+
+/* Onboarding steps */
+.steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+.step { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 18px; position: relative; }
+.step:last-child { padding-bottom: 0; }
+.step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+    display: grid; place-items: center;
+    font-size: .72rem; font-weight: 700; color: #fff;
+    flex-shrink: 0; margin-top: 1px;
+}
+.step-line {
+    position: absolute; left: 13px; top: 30px;
+    width: 1.5px; bottom: 0;
+    background: linear-gradient(to bottom, rgba(10,143,130,.35), transparent);
+}
+.step strong { display: block; color: #cdd8e6; font-size: .86rem; font-weight: 600; margin-bottom: 1px; }
+.step span { color: #7a94aa; font-size: .78rem; }
+
+/* Password strength meter */
+.strength-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-top: 7px; }
+.strength-fill { height: 100%; border-radius: 2px; width: 0; transition: width .3s, background .3s; }
+.strength-lbl { font-size: .7rem; margin-top: 3px; font-weight: 600; }
+
+/* Consent box */
+.consent {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    margin-top: .85rem; margin-bottom: .85rem;
+}
+.consent:has(input:checked) { border-color: var(--teal); background: var(--teal-light); }
+.consent input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+.consent-lbl { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+
+/* Full-width button */
+.form-card-inner .btn { width: 100%; }
+

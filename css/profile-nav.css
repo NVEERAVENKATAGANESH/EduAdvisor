@@ -1,0 +1,80 @@
+/* ============================================================
+   EduAdvisor — profile-nav.css
+   Profile dropdown in nav — shared across all pages.
+   ============================================================ */
+
+.nav-avatar-btn {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    padding: 4px 10px 4px 4px;
+    cursor: pointer; transition: all .2s;
+    color: #fff;
+}
+.nav-avatar-btn:hover { background: rgba(255,255,255,.14); }
+
+.nav-avatar {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: .75rem; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+}
+.nav-uname {
+    font-size: .8rem; font-weight: 600; color: #d0dde8;
+    max-width: 90px; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+}
+.nav-chevron { font-size: .6rem; color: #8a9eb5; transition: transform .2s; }
+.nav-profile.open .nav-chevron { transform: rotate(180deg); }
+
+.nav-profile {
+    position: relative;
+    display: none;
+    align-items: center;
+}
+
+/* Dropdown panel */
+.profile-dropdown {
+    position: absolute; top: calc(100% + 10px); right: 0;
+    width: 230px;
+    background: var(--ink-soft);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    display: none;
+    animation: fadeUp .2s var(--ease);
+    overflow: hidden;
+}
+.nav-profile.open .profile-dropdown { display: block; }
+
+.pd-header {
+    display: flex; align-items: center; gap: 11px;
+    padding: 14px 16px 12px;
+}
+.pd-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+    display: grid; place-items: center;
+    font-size: .95rem; font-weight: 700; color: #fff;
+}
+.pd-name  { font-size: .88rem; font-weight: 700; color: #fff; }
+.pd-email { font-size: .73rem; color: #6a8aaa; margin-top: 1px; }
+.pd-major { font-size: .71rem; color: #4a6a8a; margin-top: 1px; }
+
+.pd-divider { height: 1px; background: rgba(255,255,255,.08); margin: 2px 0; }
+
+.pd-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 16px;
+    font-size: .83rem; color: #b0c4d8;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none;
+}
+.pd-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+.pd-danger { color: #e88; }
+.pd-danger:hover { background: rgba(192,57,43,.15); color: #ff9999; }
+

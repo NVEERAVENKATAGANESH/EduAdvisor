@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Financial Aid — EduAdvisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1623;--ink-soft:#1e3048;--slate:#3a4f66;--muted:#6b7e94;--faint:#a8b8c8;--border:#dce4ee;--surface:#f4f7fb;--white:#ffffff;--teal:#0a8f82;--teal-mid:#0db5a5;--teal-light:#e6f8f6;--teal-glow:rgba(10,143,130,.11);--gold:#c9933a;--gold-light:#fdf4e7;--ruby:#c0392b;--ruby-light:#fff5f4;--cobalt:#2563eb;--cobalt-light:#eff4ff;--nav-h:64px;--foot-h:48px;--r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--shadow-xs:0 1px 4px rgba(11,22,35,.06);--shadow-lg:0 16px 56px rgba(11,22,35,.14);--shadow-xl:0 24px 64px rgba(11,22,35,.18);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Outfit',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1);}
+[data-theme="dark"]{--ink:#e8f0f8;--ink-soft:#c5d5e8;--slate:#8aa4bc;--muted:#607898;--faint:#4a6880;--border:rgba(255,255,255,.09);--surface:#0c1520;--white:#101c2c;--teal:#0ec4b0;--teal-mid:#13d9c4;--teal-light:rgba(14,196,176,.13);--teal-glow:rgba(14,196,176,.13);--gold:#e8a838;--gold-light:rgba(232,168,56,.1);--ruby:#f05252;--ruby-light:rgba(240,82,82,.1);--cobalt:#4f8ef7;--cobalt-light:rgba(79,142,247,.1);--shadow-xs:0 1px 6px rgba(0,0,0,.35);--shadow-lg:0 16px 56px rgba(0,0,0,.5);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--surface);color:var(--ink);min-height:100vh;padding-bottom:var(--foot-h);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+a{text-decoration:none;color:inherit;}button{cursor:pointer;font-family:var(--font-b);}
+/* NAV */
+.nav{height:var(--nav-h);background:var(--ink-soft);display:flex;align-items:center;padding:0 1.75rem;gap:.75rem;box-shadow:0 1px 0 rgba(255,255,255,.05),0 4px 24px rgba(0,0,0,.3);}
+[data-theme="dark"] .nav{background:#080f18;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:var(--r-sm);display:grid;place-items:center;font-size:17px;}
+.nav-wordmark{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:#fff;}
+.nav-wordmark em{font-style:normal;color:var(--teal-mid);}
+.nav-spacer{flex:1;}
+.nav-links{display:flex;align-items:center;gap:3px;}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:.82rem;font-weight:500;color:#8a9eb5;transition:all .2s;}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-link.active{color:var(--teal-mid);background:rgba(13,181,165,.1);}
+.theme-toggle{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:3px;gap:2px;}
+.theme-opt{width:28px;height:28px;border:none;background:transparent;border-radius:100px;display:grid;place-items:center;font-size:.82rem;cursor:pointer;transition:all .18s;color:#8a9eb5;}
+.theme-opt.active{background:rgba(255,255,255,.14);color:#fff;}
+.nav-profile{position:relative;display:none;align-items:center;}
+.nav-avatar-btn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:4px 10px 4px 4px;cursor:pointer;transition:all .2s;color:#fff;}
+.nav-avatar-btn:hover{background:rgba(255,255,255,.14);}
+.nav-avatar{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;}
+.nav-uname{font-size:.8rem;font-weight:600;color:#d0dde8;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nav-chevron{font-size:.6rem;color:#8a9eb5;transition:transform .2s;}
+.nav-profile.open .nav-chevron{transform:rotate(180deg);}
+.profile-dropdown{position:absolute;top:calc(100% + 10px);right:0;width:230px;background:var(--ink-soft);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);z-index:600;display:none;overflow:hidden;}
+.nav-profile.open .profile-dropdown{display:block;animation:ddFade .18s var(--ease);}
+@keyframes ddFade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.pd-header{display:flex;align-items:center;gap:11px;padding:14px 16px 12px;}
+.pd-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:grid;place-items:center;font-size:.95rem;font-weight:700;color:#fff;}
+.pd-name{font-size:.88rem;font-weight:700;color:#fff;}
+.pd-email{font-size:.73rem;color:#6a8aaa;margin-top:1px;}
+.pd-major{font-size:.71rem;color:#4a6a8a;margin-top:1px;}
+.pd-divider{height:1px;background:rgba(255,255,255,.08);margin:2px 0;}
+.pd-item{display:flex;align-items:center;gap:9px;padding:9px 16px;font-size:.83rem;color:#b0c4d8;cursor:pointer;transition:all .2s;text-decoration:none;}
+.pd-item:hover{background:rgba(255,255,255,.07);color:#fff;}
+.pd-danger{color:#e88;}
+.pd-danger:hover{background:rgba(192,57,43,.15);color:#ff9999;}
+.nav-back-link{display:flex;align-items:center;gap:6px;color:#8a9eb5;font-size:.82rem;transition:color .2s;}
+.nav-back-link:hover{color:var(--teal-mid);}
+/* BTNS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 24px;border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);text-decoration:none;white-space:nowrap;}
+.btn:disabled{opacity:.5;pointer-events:none;}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(10,143,130,.25);}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+/* FORM */
+.lbl{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;}
+.req{color:var(--ruby);margin-left:2px;}
+.ctrl{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;}
+.ctrl::placeholder{color:var(--faint);}
+.ctrl:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.ctrl.err{border-color:var(--ruby);}
+select.ctrl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7e94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;}
+textarea.ctrl{resize:vertical;min-height:90px;line-height:1.6;}
+.fg{margin-bottom:.9rem;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+@media(max-width:480px){.fg2{grid-template-columns:1fr;}}
+.alert{display:none;padding:10px 14px;border-radius:var(--r-sm);font-size:.82rem;margin-bottom:1rem;align-items:center;gap:9px;}
+.alert.show{display:flex;}
+.alert-err{background:var(--ruby-light);border:1px solid rgba(192,57,43,.2);color:#a93226;}
+[data-theme="dark"] .alert-err{color:var(--ruby);}
+.field-err{font-size:.73rem;color:var(--ruby);margin-top:3px;display:none;}
+.field-err.show{display:block;}
+/* TOAST / FOOTER */
+.toast{position:fixed;bottom:calc(var(--foot-h)+14px);right:1.5rem;background:var(--ink-soft);color:#fff;padding:10px 16px;border-radius:var(--r-md);font-size:.82rem;box-shadow:var(--shadow-lg);border-left:3px solid var(--teal);transform:translateY(20px) scale(.97);opacity:0;transition:all .3s var(--ease);z-index:700;max-width:300px;pointer-events:none;}
+.toast.show{transform:translateY(0) scale(1);opacity:1;}
+.site-footer{position:fixed;bottom:0;left:0;right:0;height:var(--foot-h);z-index:400;background:var(--ink-soft);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:8px;}
+[data-theme="dark"] .site-footer{background:#080f18;}
+.site-footer span{color:#2e4259;font-size:.76rem;}
+.site-footer strong{color:#6a8aaa;font-weight:600;}
+.fdot{color:var(--teal);font-size:.42rem;vertical-align:middle;}
+/* PAGE */
+.page{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.pg-head{background:linear-gradient(130deg,var(--ink),var(--ink-soft));border-radius:var(--r-lg);padding:2.2rem 2.5rem;margin-bottom:2rem;position:relative;overflow:hidden;display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap;}
+.pg-orb{position:absolute;top:-80px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(10,143,130,.14) 0%,transparent 65%);border-radius:50%;}
+.pg-ico{width:60px;height:60px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:var(--r-lg);display:grid;place-items:center;font-size:1.6rem;flex-shrink:0;position:relative;box-shadow:0 4px 16px rgba(10,143,130,.4);}
+.pg-head h1{font-family:var(--font-d);color:#fff;font-size:1.75rem;font-weight:700;margin-bottom:.3rem;position:relative;}
+.pg-head p{color:#8a9eb5;font-size:.87rem;line-height:1.6;position:relative;}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:2rem;}
+@media(max-width:580px){.info-strip{grid-template-columns:1fr;}}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.2rem;box-shadow:var(--shadow-xs);display:flex;align-items:flex-start;gap:11px;transition:box-shadow .2s;}
+.info-card:hover{box-shadow:0 4px 16px rgba(11,22,35,.08);}
+.ic-ico{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.95rem;flex-shrink:0;}
+.ic-ico.t{background:var(--teal-light);} .ic-ico.g{background:var(--gold-light);} .ic-ico.c{background:var(--cobalt-light);}
+.ic-text strong{display:block;font-size:.83rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.ic-text span{font-size:.76rem;color:var(--muted);line-height:1.5;}
+/* STEPPER */
+.stepper{display:flex;align-items:center;margin-bottom:2rem;}
+.step-item{display:flex;align-items:center;gap:8px;flex:1;}
+.step-item:last-child{flex:0;}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--white);flex-shrink:0;transition:all .3s var(--ease);}
+.step-circle.done{background:var(--teal);border-color:var(--teal);color:#fff;}
+.step-circle.active{background:var(--white);border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.step-label{font-size:.73rem;font-weight:600;color:var(--muted);white-space:nowrap;}
+.step-label.active{color:var(--teal);}
+.step-connector{flex:1;height:2px;background:var(--border);margin:0 6px;transition:background .3s;}
+.step-connector.done{background:var(--teal);}
+@media(max-width:500px){.step-label{display:none;}}
+/* FORM CARD */
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;box-shadow:var(--shadow-lg);}
+.form-card h2{font-family:var(--font-d);font-size:1.35rem;color:var(--ink);margin-bottom:.35rem;}
+.form-card>p{color:var(--muted);font-size:.86rem;margin-bottom:1.75rem;line-height:1.6;}
+.section-lbl{font-size:.7rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin:1.1rem 0 .7rem;display:flex;align-items:center;gap:8px;}
+.section-lbl::after{content:'';flex:1;height:1px;background:var(--teal-light);}
+/* AID TYPES */
+.aid-types{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:.9rem;}
+@media(max-width:480px){.aid-types{grid-template-columns:1fr;}}
+.aid-type{padding:1rem;border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:all .2s;position:relative;background:var(--surface);}
+.aid-type:hover{border-color:rgba(10,143,130,.4);background:var(--teal-light);}
+.aid-type.selected{border-color:var(--teal);background:var(--teal-light);}
+.aid-type input{position:absolute;opacity:0;width:0;height:0;}
+.aid-type-ico{font-size:1.3rem;margin-bottom:.35rem;}
+.aid-type strong{display:block;font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.aid-type span{font-size:.75rem;color:var(--muted);line-height:1.4;}
+.aid-type.selected strong{color:var(--teal);}
+.aid-type.selected::after{content:'✓';position:absolute;top:9px;right:11px;width:20px;height:20px;background:var(--teal);border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#fff;font-weight:700;}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;transition:all .2s;}
+.check-row:hover{border-color:var(--teal);background:var(--teal-light);}
+.check-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);flex-shrink:0;margin-top:2px;}
+.ck-lbl{font-size:.84rem;color:var(--ink);line-height:1.5;}
+.consent{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:13px 15px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;transition:all .2s;margin-top:.9rem;}
+.consent:has(input:checked){border-color:var(--teal);background:var(--teal-light);}
+.consent input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);flex-shrink:0;margin-top:2px;}
+.consent-txt{font-size:.8rem;color:var(--muted);line-height:1.55;}
+.consent-txt a{color:var(--teal);font-weight:600;}
+.form-actions{display:flex;gap:11px;align-items:center;margin-top:1.75rem;flex-wrap:wrap;}
+.char-count{font-size:.7rem;color:var(--faint);text-align:right;margin-top:3px;}
+/* PROGRESS BAR for form */
+.form-progress{height:3px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:2rem;}
+.form-prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-mid));border-radius:100px;transition:width .4s var(--ease);}
+/* SUCCESS */
+.success-state{display:none;text-align:center;padding:3rem 2rem;}
+.success-state.show{display:block;}
+.success-ring{width:80px;height:80px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:50%;display:grid;place-items:center;font-size:2rem;margin:0 auto 1.5rem;box-shadow:0 8px 28px rgba(10,143,130,.3);animation:popIn .5s var(--ease);}
+@keyframes popIn{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+.success-state h2{font-family:var(--font-d);font-size:1.9rem;color:var(--ink);margin-bottom:.7rem;}
+.success-state p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:400px;margin:0 auto 1.5rem;}
+.ref{display:inline-flex;align-items:center;gap:10px;background:var(--teal-light);color:var(--teal);border:1px solid rgba(10,143,130,.25);border-radius:var(--r-sm);padding:9px 20px;font-family:monospace;font-size:.9rem;font-weight:700;margin-bottom:1.75rem;}
+.success-actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;}
+.btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-emblem">🎓</div>
+    <span class="nav-wordmark">Edu<em>Advisor</em></span>
+  </a>
+  <div class="nav-spacer"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Dashboard</a>
+    <a class="nav-link active" href="financialAid.html">Financial Aid</a>
+  </div>
+  <div class="theme-toggle">
+    <button class="theme-opt active" id="themeLightBtn" onclick="setTheme('light')" title="Light">☀️</button>
+    <button class="theme-opt" id="themeDarkBtn" onclick="setTheme('dark')" title="Dark">🌙</button>
+  </div>
+  <div class="nav-profile" id="navProfile">
+    <button class="nav-avatar-btn" onclick="toggleProfileMenu()">
+      <div class="nav-avatar" id="navAvatar"></div>
+      <span class="nav-uname" id="navUname"></span>
+      <span class="nav-chevron">▾</span>
+    </button>
+    <div class="profile-dropdown" id="profileDropdown">
+      <div class="pd-header">
+        <div class="pd-avatar" id="pdAvatar"></div>
+        <div><div class="pd-name" id="pdName"></div><div class="pd-email" id="pdEmail"></div><div class="pd-major" id="pdMajor"></div></div>
+      </div>
+      <div class="pd-divider"></div>
+      <a class="pd-item" href="index.html">🏠 Dashboard</a>
+      <a class="pd-item" href="financialAid.html">💰 Financial Aid</a>
+      <div class="pd-divider"></div>
+      <a class="pd-item pd-danger" onclick="doLogout()">↩ Sign Out</a>
+    </div>
+  </div>
+  <a href="index.html" class="nav-back-link" style="margin-left:.5rem">← Dashboard</a>
+</nav>
+
+<div class="page">
+  <div class="pg-head">
+    <div class="pg-orb"></div>
+    <div class="pg-ico">💰</div>
+    <div>
+      <h1>Financial Aid Inquiry</h1>
+      <p>Submit your inquiry and a financial aid advisor will follow up within 2–3 business days with personalized funding options.</p>
+    </div>
+  </div>
+  <div class="info-strip">
+    <div class="info-card"><div class="ic-ico t">⚡</div><div class="ic-text"><strong>2–3 Day Response</strong><span>Our advisors review every inquiry personally</span></div></div>
+    <div class="info-card"><div class="ic-ico g">🔒</div><div class="ic-text"><strong>Data Privacy</strong><span>Your information is never sold to third parties</span></div></div>
+    <div class="info-card"><div class="ic-ico c">🎯</div><div class="ic-text"><strong>Personalized Aid</strong><span>Options tailored to your unique situation</span></div></div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="form-progress"><div class="form-prog-fill" id="progFill" style="width:33%"></div></div>
+
+  <!-- Stepper -->
+  <div class="stepper" id="stepper">
+    <div class="step-item"><div class="step-circle active" id="sc1">1</div><span class="step-label active">Personal Info</span></div>
+    <div class="step-connector" id="sc12"></div>
+    <div class="step-item"><div class="step-circle" id="sc2">2</div><span class="step-label">Aid Type</span></div>
+    <div class="step-connector" id="sc23"></div>
+    <div class="step-item"><div class="step-circle" id="sc3">3</div><span class="step-label">Details &amp; Submit</span></div>
+  </div>
+
+  <div class="form-card" id="formCard">
+    <!-- STEP 1 -->
+    <div id="step1">
+      <h2>Personal Information</h2>
+      <p>Please provide your details so we can link your inquiry to your student record.</p>
+      <div class="alert alert-err" id="s1Err"></div>
+      <div class="section-lbl">Contact Details</div>
+      <div class="fg2">
+        <div class="fg" style="margin:0"><label class="lbl">Full Name <span class="req">*</span></label><input class="ctrl" type="text" id="fullName" placeholder="First and last name" autocomplete="name"><div class="field-err" id="fnErr">Please enter your full name.</div></div>
+        <div class="fg" style="margin:0"><label class="lbl">Student ID <span class="req">*</span></label><input class="ctrl" type="text" id="studentId" placeholder="e.g. G01234567"><div class="field-err" id="sidErr">Please enter your Student ID.</div></div>
+      </div>
+      <div style="margin-top:.9rem" class="fg"><label class="lbl">Email Address <span class="req">*</span></label><input class="ctrl" type="email" id="email" placeholder="your@email.com" autocomplete="email"><div class="field-err" id="emErr">Please enter a valid email.</div></div>
+      <div class="section-lbl">Academic Status</div>
+      <div class="fg2">
+        <div class="fg" style="margin:0"><label class="lbl">Phone (optional)</label><input class="ctrl" type="tel" id="phone" placeholder="(703) 555-0100"></div>
+        <div class="fg" style="margin:0"><label class="lbl">Year of Study <span class="req">*</span></label>
+          <select class="ctrl" id="yearStudy"><option value="">— Select —</option><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Graduate</option></select>
+          <div class="field-err" id="yrErr">Please select your year.</div>
+        </div>
+      </div>
+      <div class="fg2" style="margin-top:.9rem">
+        <div class="fg" style="margin:0"><label class="lbl">Employment Status <span class="req">*</span></label>
+          <select class="ctrl" id="empStatus"><option value="">— Select —</option><option value="employed-full">Full-time employed</option><option value="employed-part">Part-time employed</option><option value="unemployed">Unemployed</option><option value="self">Self-employed</option><option value="student-only">Student only</option></select>
+          <div class="field-err" id="empErr">Please select your employment status.</div>
+        </div>
+        <div class="fg" style="margin:0;display:flex;align-items:flex-end;padding-bottom:2px">
+          <label class="check-row" style="width:100%;margin:0"><input type="checkbox" id="firstGen"><span class="ck-lbl">I am a first-generation college student</span></label>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="nextStep(1)">Continue to Aid Type →</button></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" style="display:none">
+      <h2>Type of Financial Aid</h2>
+      <p>Select the type(s) of aid you are interested in. You may choose more than one.</p>
+      <div class="alert alert-err" id="s2Err"></div>
+      <p class="lbl" style="margin-bottom:.7rem">Aid Categories <span class="req">*</span></p>
+      <div class="aid-types">
+        <label class="aid-type" onclick="toggleAid(this)"><input type="checkbox" value="grant" style="display:none"><div class="aid-type-ico">🎁</div><strong>Grants &amp; Scholarships</strong><span>Need or merit-based awards — no repayment required</span></label>
+        <label class="aid-type" onclick="toggleAid(this)"><input type="checkbox" value="loan" style="display:none"><div class="aid-type-ico">🏦</div><strong>Student Loans</strong><span>Federal and private loans with deferred repayment</span></label>
+        <label class="aid-type" onclick="toggleAid(this)"><input type="checkbox" value="workstudy" style="display:none"><div class="aid-type-ico">💼</div><strong>Work-Study Programs</strong><span>Part-time on-campus employment opportunities</span></label>
+        <label class="aid-type" onclick="toggleAid(this)"><input type="checkbox" value="emergency" style="display:none"><div class="aid-type-ico">🆘</div><strong>Emergency Funds</strong><span>Short-term assistance for unexpected hardship</span></label>
+      </div>
+      <div class="field-err" id="aidErr" style="margin-bottom:.5rem">Please select at least one aid type.</div>
+      <div class="fg" style="margin-top:.9rem"><label class="lbl">Estimated Annual Need (USD) <span class="req">*</span></label>
+        <select class="ctrl" id="aidAmount"><option value="">— Select range —</option><option value="lt5k">Under $5,000</option><option value="5-10k">$5,000 – $10,000</option><option value="10-20k">$10,000 – $20,000</option><option value="20-30k">$20,000 – $30,000</option><option value="gt30k">Over $30,000</option></select>
+        <div class="field-err" id="amtErr">Please select your estimated need range.</div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" onclick="nextStep(2)">Continue to Details →</button><button class="btn btn-outline" onclick="prevStep(2)">← Back</button></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" style="display:none">
+      <h2>Additional Details &amp; Submission</h2>
+      <p>Share any specifics that will help our advisors give you the most relevant guidance.</p>
+      <div class="alert alert-err" id="s3Err"></div>
+      <div class="fg">
+        <label class="lbl">Describe Your Situation <span class="req">*</span></label>
+        <textarea class="ctrl" id="details" rows="4" placeholder="Describe your financial circumstances, specific questions, or anything relevant…" oninput="updateCharCount()"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="field-err" id="dtErr">Please provide some details about your inquiry.</div>
+          <div class="char-count" id="charCount">0 / 500</div>
+        </div>
+      </div>
+      <div class="fg"><label class="lbl">How did you hear about us?</label>
+        <select class="ctrl" id="source"><option value="">— Select (optional) —</option><option>University website</option><option>Academic advisor</option><option>Student services office</option><option>Friend or classmate</option><option>Email newsletter</option><option>Other</option></select>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"><span class="consent-txt">I understand that EduAdvisor will use my information to contact me about financial aid and enrollment opportunities. EduAdvisor does not sell personal information to third parties. <a href="#">Privacy Policy</a></span></label>
+      <div class="field-err" id="cnErr" style="margin-top:5px">Please accept the privacy terms to continue.</div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">Submit My Inquiry</button>
+        <button class="btn btn-outline" onclick="prevStep(3)">← Back</button>
+        <button class="btn btn-outline" onclick="clearForm()" style="margin-left:auto;color:var(--muted)">Clear Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="form-card success-state" id="successCard">
+    <div class="success-ring">✓</div>
+    <h2>Inquiry Submitted!</h2>
+    <p>Your financial aid inquiry has been received. An advisor will review your information and reach out within 2–3 business days.</p>
+    <div class="ref" id="refNum">REF: FA-000000</div>
+    <div class="success-actions">
+      <a href="index.html" class="btn btn-primary">Back to Dashboard</a>
+      <button class="btn btn-outline" onclick="submitAnother()">Submit Another Inquiry</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer class="site-footer">
+  <span>© 2026</span><span class="fdot">●</span><strong>EduAdvisor</strong><span class="fdot">●</span><span>All rights reserved.</span>
+</footer>
+
+<script>
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('ea_theme',t);document.getElementById('themeLightBtn').classList.toggle('active',t==='light');document.getElementById('themeDarkBtn').classList.toggle('active',t==='dark');}
+(function(){const t=localStorage.getItem('ea_theme')||'light';setTheme(t);})();
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._to);t._to=setTimeout(()=>t.classList.remove('show'),3000);}
+function setFieldErr(errId,show,inputId){const el=document.getElementById(errId);if(el)el.classList.toggle('show',show);if(inputId){const inp=document.getElementById(inputId);if(inp)inp.classList.toggle('err',show);}}
+function doLogout(){localStorage.removeItem('loggedIn');localStorage.removeItem('username');location.href='index.html';}
+function toggleProfileMenu(){document.getElementById('navProfile').classList.toggle('open');}
+document.addEventListener('click',function(e){const np=document.getElementById('navProfile');if(np&&!np.contains(e.target))np.classList.remove('open');});
+function initProfileNav(){
+  if(localStorage.getItem('loggedIn')!=='true')return;
+  const name=localStorage.getItem('username')||'Student';const email=localStorage.getItem('userEmail')||'';const major=localStorage.getItem('userMajor')||'';const init=name[0].toUpperCase();
+  const np=document.getElementById('navProfile');if(!np)return;np.style.display='flex';
+  ['navAvatar','pdAvatar'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=init;});
+  document.getElementById('navUname').textContent=name;document.getElementById('pdName').textContent=name;document.getElementById('pdEmail').textContent=email||'No email set';document.getElementById('pdMajor').textContent=major||'';
+}
+document.addEventListener('DOMContentLoaded',initProfileNav);
+function updateStepper(cur){
+  const pcts={1:'33%',2:'66%',3:'100%'};
+  document.getElementById('progFill').style.width=pcts[cur]||'33%';
+  for(let i=1;i<=3;i++){
+    const circle=document.getElementById('sc'+i);circle.classList.remove('done','active');
+    if(i<cur)circle.classList.add('done');else if(i===cur)circle.classList.add('active');
+    const lbl=circle.nextElementSibling;if(lbl&&lbl.classList)lbl.classList.toggle('active',i===cur);
+  }
+  const c12=document.getElementById('sc12');const c23=document.getElementById('sc23');
+  if(c12)c12.classList.toggle('done',cur>1);if(c23)c23.classList.toggle('done',cur>2);
+}
+function nextStep(from){
+  if(from===1){
+    const fn=document.getElementById('fullName').value.trim();const sid=document.getElementById('studentId').value.trim();const em=document.getElementById('email').value.trim();const yr=document.getElementById('yearStudy').value;const emp=document.getElementById('empStatus').value;
+    const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;let ok=true;
+    [['fnErr',!!fn,'fullName'],['sidErr',!!sid,'studentId'],['emErr',emailRe.test(em),'email'],['yrErr',!!yr,'yearStudy'],['empErr',!!emp,'empStatus']].forEach(([err,valid,field])=>{setFieldErr(err,!valid,field);if(!valid)ok=false;});
+    if(!ok){const b=document.getElementById('s1Err');b.textContent='Please fill in all required fields.';b.classList.add('show');return;}
+    document.getElementById('s1Err').classList.remove('show');
+  }
+  if(from===2){
+    const sel=Array.from(document.querySelectorAll('.aid-type.selected'));const amt=document.getElementById('aidAmount').value;let ok=true;
+    if(!sel.length){setFieldErr('aidErr',true);ok=false;}else{setFieldErr('aidErr',false);}
+    if(!amt){setFieldErr('amtErr',true,'aidAmount');ok=false;}else{setFieldErr('amtErr',false,'aidAmount');}
+    if(!ok){const b=document.getElementById('s2Err');b.textContent='Please complete all required fields.';b.classList.add('show');return;}
+    document.getElementById('s2Err').classList.remove('show');
+  }
+  document.getElementById('step'+from).style.display='none';document.getElementById('step'+(from+1)).style.display='block';updateStepper(from+1);window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevStep(cur){document.getElementById('step'+cur).style.display='none';document.getElementById('step'+(cur-1)).style.display='block';updateStepper(cur-1);window.scrollTo({top:0,behavior:'smooth'});}
+function toggleAid(el){el.classList.toggle('selected');el.querySelector('input').checked=el.classList.contains('selected');}
+function updateCharCount(){const v=document.getElementById('details').value;document.getElementById('charCount').textContent=v.length+' / 500';}
+function submitForm(){
+  const det=document.getElementById('details').value.trim();const cn=document.getElementById('consent').checked;let ok=true;
+  setFieldErr('dtErr',!det,'details');if(!det)ok=false;setFieldErr('cnErr',!cn);if(!cn)ok=false;
+  if(!ok){const b=document.getElementById('s3Err');b.textContent='Please complete all required fields.';b.classList.add('show');return;}
+  document.getElementById('s3Err').classList.remove('show');
+  const btn=document.getElementById('submitBtn');btn.innerHTML='<span class="btn-spinner"></span> Submitting…';btn.disabled=true;
+  setTimeout(()=>{
+    const ref='FA-'+Math.random().toString(36).substring(2,8).toUpperCase();
+    sessionStorage.setItem('aidRef',ref);sessionStorage.setItem('aidName',document.getElementById('fullName').value.trim());sessionStorage.setItem('aidEmail',document.getElementById('email').value.trim());sessionStorage.setItem('aidId',document.getElementById('studentId').value.trim());
+    const selectedTypes=Array.from(document.querySelectorAll('.aid-type.selected')).map(el=>el.querySelector('strong').textContent.trim());
+    sessionStorage.setItem('aidTypes',JSON.stringify(selectedTypes));
+    window.location.href='submission-page.html';
+  },1000);
+}
+function clearForm(){
+  ['fullName','studentId','email','phone','details'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['yearStudy','empStatus','aidAmount','source'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('firstGen').checked=false;document.getElementById('consent').checked=false;
+  document.querySelectorAll('.aid-type.selected').forEach(el=>{el.classList.remove('selected');el.querySelector('input').checked=false;});
+  updateCharCount();showToast('Form cleared.');
+}
+function submitAnother(){
+  clearForm();document.getElementById('submitBtn').textContent='Submit My Inquiry';document.getElementById('submitBtn').disabled=false;
+  document.getElementById('stepper').style.display='flex';document.getElementById('progFill').style.width='33%';
+  document.getElementById('formCard').style.display='block';document.getElementById('successCard').classList.remove('show');
+  document.getElementById('step1').style.display='block';['step2','step3'].forEach(id=>document.getElementById(id).style.display='none');
+  updateStepper(1);window.scrollTo({top:0,behavior:'smooth'});
+}
+updateStepper(1);
+</script>
+</body>
+</html>

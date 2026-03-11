@@ -1,0 +1,38 @@
+/* ============================================================
+   EduAdvisor — login.css
+   ============================================================ */
+
+/* Login side panel accent override */
+.side h2 em { color: var(--teal-mid); }
+
+.feat {
+    display: flex; align-items: center; gap: 13px;
+    padding: 11px 15px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--r-md);
+    color: #b8ccdc;
+    font-size: .86rem;
+    transition: all .2s;
+}
+.feat:hover { background: rgba(255,255,255,.07); }
+.feat-ico {
+    width: 32px; height: 32px;
+    background: rgba(10,143,130,.18);
+    border-radius: var(--r-sm);
+    display: grid; place-items: center;
+    font-size: .88rem; flex-shrink: 0;
+}
+.features { display: flex; flex-direction: column; gap: 11px; position: relative; }
+
+/* Full-width button override for login card */
+.form-card-inner .btn { width: 100%; }
+.btn-outline-full {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    margin-top: .6rem;
+    width: 100%;
+}
+.btn-outline-full:hover { border-color: var(--teal); color: var(--teal); }
+

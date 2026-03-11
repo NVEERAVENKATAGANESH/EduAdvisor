@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Application Submitted — EduAdvisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1623;--ink-soft:#1e3048;--slate:#3a4f66;--muted:#6b7e94;--faint:#a8b8c8;--border:#dce4ee;--surface:#f4f7fb;--white:#ffffff;--teal:#0a8f82;--teal-mid:#0db5a5;--teal-light:#e6f8f6;--teal-glow:rgba(10,143,130,.11);--gold:#c9933a;--gold-light:#fdf4e7;--ruby:#c0392b;--cobalt:#2563eb;--cobalt-light:#eff4ff;--violet:#7c3aed;--violet-light:#f3eeff;--nav-h:64px;--foot-h:48px;--r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--shadow-xs:0 1px 4px rgba(11,22,35,.06);--shadow-sm:0 2px 10px rgba(11,22,35,.08);--shadow-md:0 6px 24px rgba(11,22,35,.10);--shadow-lg:0 16px 56px rgba(11,22,35,.14);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Outfit',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1);}
+[data-theme="dark"]{--ink:#e8f0f8;--ink-soft:#c5d5e8;--slate:#8aa4bc;--muted:#607898;--faint:#4a6880;--border:rgba(255,255,255,.09);--surface:#0c1520;--white:#101c2c;--teal:#0ec4b0;--teal-mid:#13d9c4;--teal-light:rgba(14,196,176,.13);--teal-glow:rgba(14,196,176,.13);--gold:#e8a838;--gold-light:rgba(232,168,56,.1);--cobalt:#4f8ef7;--cobalt-light:rgba(79,142,247,.1);--violet:#9b6dff;--violet-light:rgba(155,109,255,.1);--shadow-xs:0 1px 6px rgba(0,0,0,.35);--shadow-md:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 18px 60px rgba(0,0,0,.55);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--surface);color:var(--ink);min-height:100vh;padding-bottom:var(--foot-h);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+a{text-decoration:none;color:inherit;}button{cursor:pointer;font-family:var(--font-b);}
+/* NAV */
+.nav{height:var(--nav-h);background:var(--ink-soft);display:flex;align-items:center;padding:0 1.75rem;gap:.75rem;box-shadow:0 1px 0 rgba(255,255,255,.05),0 4px 24px rgba(0,0,0,.3);position:sticky;top:0;z-index:400;}
+[data-theme="dark"] .nav{background:#080f18;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:var(--r-sm);display:grid;place-items:center;font-size:17px;}
+.nav-wordmark{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:#fff;}
+.nav-wordmark em{font-style:normal;color:var(--teal-mid);}
+.nav-spacer{flex:1;}
+.theme-toggle{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:3px;gap:2px;}
+.theme-opt{width:28px;height:28px;border:none;background:transparent;border-radius:100px;display:grid;place-items:center;font-size:.82rem;cursor:pointer;transition:all .18s;color:#8a9eb5;}
+.theme-opt.active{background:rgba(255,255,255,.14);color:#fff;}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 24px;border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);text-decoration:none;white-space:nowrap;}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(10,143,130,.25);}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:#b5821f;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+/* FOOTER */
+.site-footer{position:fixed;bottom:0;left:0;right:0;height:var(--foot-h);z-index:400;background:var(--ink-soft);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:8px;}
+[data-theme="dark"] .site-footer{background:#080f18;}
+.site-footer span{color:#2e4259;font-size:.76rem;}
+.site-footer strong{color:#6a8aaa;font-weight:600;}
+.fdot{color:var(--teal);font-size:.42rem;vertical-align:middle;}
+/* TOAST */
+.toast{position:fixed;bottom:calc(var(--foot-h)+14px);right:1.5rem;background:var(--ink-soft);color:#fff;padding:10px 16px;border-radius:var(--r-md);font-size:.82rem;box-shadow:var(--shadow-lg);border-left:3px solid var(--teal);transform:translateY(20px) scale(.97);opacity:0;transition:all .3s var(--ease);z-index:700;pointer-events:none;}
+.toast.show{transform:translateY(0) scale(1);opacity:1;}
+/* MAIN */
+.main{max-width:800px;margin:0 auto;padding:3rem 1.5rem 4rem;}
+/* HERO CONFIRM */
+.confirm-hero{background:linear-gradient(130deg,var(--ink) 0%,var(--ink-soft) 55%,#153555 100%);border-radius:var(--r-xl);padding:3rem 2.5rem;text-align:center;position:relative;overflow:hidden;margin-bottom:2rem;box-shadow:var(--shadow-lg);}
+.ch-orb1{position:absolute;top:-100px;right:-80px;width:340px;height:340px;background:radial-gradient(circle,rgba(10,143,130,.14) 0%,transparent 65%);border-radius:50%;pointer-events:none;}
+.ch-orb2{position:absolute;bottom:-80px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(201,147,58,.07) 0%,transparent 65%);border-radius:50%;pointer-events:none;}
+.check-wrap{width:84px;height:84px;margin:0 auto 1.35rem;}
+.check-ring{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:grid;place-items:center;box-shadow:0 0 0 12px rgba(10,143,130,.12),0 8px 30px rgba(10,143,130,.35);animation:popIn .5s var(--ease) both;}
+@keyframes popIn{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+.check-ico{font-size:2.1rem;color:#fff;animation:fadeIn .4s .3s both;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.confirm-hero h1{font-family:var(--font-d);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:#fff;margin-bottom:.55rem;position:relative;animation:slideUp .5s .2s var(--ease) both;}
+.confirm-hero h1 em{font-style:italic;color:var(--teal-mid);}
+.confirm-hero>p{color:#8a9eb5;font-size:.92rem;line-height:1.75;max-width:460px;margin:0 auto 1.6rem;position:relative;animation:slideUp .5s .3s var(--ease) both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.ref-block{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:9px 18px;margin-bottom:1.75rem;animation:slideUp .5s .4s var(--ease) both;}
+.ref-label{font-size:.68rem;font-weight:700;color:#6a8aaa;text-transform:uppercase;letter-spacing:.8px;}
+.ref-code{font-family:monospace;font-size:.97rem;font-weight:700;color:#fff;letter-spacing:.5px;}
+.ref-copy{background:rgba(10,143,130,.15);border:1px solid rgba(10,143,130,.3);color:var(--teal-mid);padding:4px 9px;border-radius:var(--r-xs);font-size:.68rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:var(--font-b);}
+.ref-copy:hover{background:rgba(10,143,130,.25);}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:slideUp .5s .5s var(--ease) both;}
+/* SECTION */
+.sec-title{font-family:var(--font-d);font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:.9rem;display:flex;align-items:center;gap:8px;}
+.sec-chip{font-family:var(--font-b);font-size:.67rem;font-weight:700;color:var(--teal);background:var(--teal-light);border:1px solid rgba(10,143,130,.2);border-radius:100px;padding:2px 9px;text-transform:uppercase;letter-spacing:.5px;}
+/* SUMMARY */
+.sum-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;box-shadow:var(--shadow-xs);}
+.sum-row{display:grid;grid-template-columns:170px 1fr;align-items:start;padding:.82rem 1.25rem;border-bottom:1px solid var(--border);}
+.sum-row:last-child{border-bottom:none;}
+@media(max-width:460px){.sum-row{grid-template-columns:1fr;gap:3px;}}
+.s-key{font-size:.7rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;padding-top:1px;}
+.s-val{font-size:.86rem;color:var(--ink);font-weight:500;line-height:1.55;}
+.s-val.badges{display:flex;flex-wrap:wrap;gap:5px;}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:.67rem;font-weight:700;}
+.badge-teal{background:var(--teal-light);color:var(--teal);border:1px solid rgba(10,143,130,.2);}
+.badge-gold{background:var(--gold-light);color:var(--gold);border:1px solid rgba(201,147,58,.2);}
+.badge-cobalt{background:var(--cobalt-light);color:var(--cobalt);border:1px solid rgba(37,99,235,.2);}
+/* TIMELINE */
+.tl-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.75rem;box-shadow:var(--shadow-xs);}
+.tl-item{display:flex;gap:14px;padding-bottom:1.4rem;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.tl-circle{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.88rem;flex-shrink:0;}
+.tl-done{background:linear-gradient(135deg,var(--teal),var(--teal-mid));box-shadow:0 0 10px rgba(10,143,130,.3);}
+.tl-active{background:var(--surface);border:2px solid var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.tl-future{background:var(--surface);border:2px dashed var(--border);}
+.tl-line{width:2px;flex:1;background:var(--border);margin:3px 0;min-height:20px;}
+.tl-line-done{background:linear-gradient(to bottom,var(--teal),var(--border));}
+.tl-body{padding-top:3px;flex:1;}
+.tl-body h4{font-size:.87rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.tl-body p{font-size:.77rem;color:var(--muted);line-height:1.55;}
+.tl-eta{font-size:.68rem;font-weight:700;color:var(--teal);margin-top:3px;}
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.75rem;}
+@media(max-width:580px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:10px;box-shadow:var(--shadow-xs);}
+.ic-ico{width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.9rem;flex-shrink:0;}
+.ic-ico.t{background:var(--teal-light);} .ic-ico.g{background:var(--gold-light);} .ic-ico.c{background:var(--cobalt-light);}
+.ic-text strong{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.ic-text span{font-size:.73rem;color:var(--muted);line-height:1.5;}
+/* RESOURCES */
+.res-list{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.75rem;box-shadow:var(--shadow-xs);}
+.res-item{display:flex;align-items:center;gap:12px;padding:.88rem 1.25rem;border-bottom:1px solid var(--border);transition:background .13s;cursor:pointer;}
+.res-item:last-child{border-bottom:none;}
+.res-item:hover{background:var(--teal-light);}
+.res-ico{width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.88rem;flex-shrink:0;}
+.res-item h5{font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.res-item p{font-size:.74rem;color:var(--muted);}
+.res-arr{margin-left:auto;color:var(--faint);font-size:1.1rem;flex-shrink:0;transition:all .2s;}
+.res-item:hover .res-arr{color:var(--teal);transform:translateX(3px);}
+/* BOTTOM CTA */
+.bottom-cta{background:linear-gradient(135deg,var(--ink),var(--ink-soft));border-radius:var(--r-xl);padding:2rem 2.2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+.bottom-cta h3{font-family:var(--font-d);color:#fff;font-size:1.2rem;margin-bottom:.3rem;}
+.bottom-cta p{color:#8a9eb5;font-size:.83rem;}
+.cta-btns{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-emblem">🎓</div>
+    <span class="nav-wordmark">Edu<em>Advisor</em></span>
+  </a>
+  <div class="nav-spacer"></div>
+  <div class="theme-toggle">
+    <button class="theme-opt active" id="themeLightBtn" onclick="setTheme('light')" title="Light">☀️</button>
+    <button class="theme-opt" id="themeDarkBtn" onclick="setTheme('dark')" title="Dark">🌙</button>
+  </div>
+</nav>
+
+<div class="main">
+  <!-- Confirm Hero -->
+  <div class="confirm-hero">
+    <div class="ch-orb1"></div><div class="ch-orb2"></div>
+    <div class="check-wrap">
+      <div class="check-ring"><div class="check-ico">✓</div></div>
+    </div>
+    <h1>Inquiry <em>Submitted!</em></h1>
+    <p>Your financial aid inquiry has been received. A dedicated advisor will personally review your information and reach out within 2–3 business days.</p>
+    <div class="ref-block">
+      <span class="ref-label">Reference</span>
+      <span class="ref-code" id="refCode">FA-LOADING</span>
+      <button class="ref-copy" onclick="copyRef()">Copy</button>
+    </div>
+    <div class="hero-btns">
+      <a href="index.html" class="btn btn-primary">← Back to Dashboard</a>
+      <a href="financialAid.html" class="btn btn-outline" style="color:#8a9eb5;border-color:rgba(255,255,255,.15)">Submit Another Inquiry</a>
+    </div>
+  </div>
+
+  <!-- What's Next Info Grid -->
+  <div class="sec-title">What Happens Next <span class="sec-chip">Timeline</span></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-ico t">📬</div><div class="ic-text"><strong>Confirmation Email</strong><span>Sent to your email address within a few minutes</span></div></div>
+    <div class="info-card"><div class="ic-ico g">👤</div><div class="ic-text"><strong>Advisor Assigned</strong><span>A dedicated advisor reviews your case within 24 hours</span></div></div>
+    <div class="info-card"><div class="ic-ico c">📞</div><div class="ic-text"><strong>Follow-Up Contact</strong><span>Expect a response within 2–3 business days</span></div></div>
+  </div>
+
+  <!-- Summary -->
+  <div class="sec-title">Submission Summary <span class="sec-chip">Your Details</span></div>
+  <div class="sum-card" id="sumCard">
+    <div class="sum-row"><span class="s-key">Applicant Name</span><span class="s-val" id="sumName">—</span></div>
+    <div class="sum-row"><span class="s-key">Email Address</span><span class="s-val" id="sumEmail">—</span></div>
+    <div class="sum-row"><span class="s-key">Student ID</span><span class="s-val" id="sumId">—</span></div>
+    <div class="sum-row"><span class="s-key">Aid Types Requested</span><span class="s-val badges" id="sumTypes">—</span></div>
+    <div class="sum-row"><span class="s-key">Reference Number</span><span class="s-val" id="sumRef" style="font-family:monospace;font-weight:700;color:var(--teal)">—</span></div>
+    <div class="sum-row"><span class="s-key">Submission Date</span><span class="s-val" id="sumDate">—</span></div>
+    <div class="sum-row"><span class="s-key">Status</span><span class="s-val"><span class="badge badge-teal">Under Review</span></span></div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="sec-title">Review Process <span class="sec-chip">4 Steps</span></div>
+  <div class="tl-card">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-circle tl-done">✓</div><div class="tl-line tl-line-done"></div></div>
+      <div class="tl-body"><h4>Inquiry Received</h4><p>Your application has been securely received by our financial aid system.</p><div class="tl-eta">Completed — just now</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-circle tl-active">⏳</div><div class="tl-line"></div></div>
+      <div class="tl-body"><h4>Under Initial Review</h4><p>Our team is reviewing your inquiry and verifying eligibility for available programs.</p><div class="tl-eta">Expected within 24 hours</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-circle tl-future">📋</div><div class="tl-line"></div></div>
+      <div class="tl-body"><h4>Advisor Assigned &amp; Assessment</h4><p>A dedicated financial aid advisor will assess your specific situation and identify matching programs.</p><div class="tl-eta" style="color:var(--muted)">Expected within 1–2 business days</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-circle tl-future">📧</div></div>
+      <div class="tl-body"><h4>Personalized Response</h4><p>You'll receive a detailed response with tailored funding options, next steps, and required documentation.</p><div class="tl-eta" style="color:var(--muted)">Expected within 2–3 business days</div></div>
+    </div>
+  </div>
+
+  <!-- Resources -->
+  <div class="sec-title">Helpful Resources <span class="sec-chip">While You Wait</span></div>
+  <div class="res-list">
+    <div class="res-item"><div class="res-ico" style="background:var(--teal-light)">📚</div><div><h5>FAFSA Application Guide</h5><p>Step-by-step guide to completing your FAFSA application</p></div><span class="res-arr">→</span></div>
+    <div class="res-item"><div class="res-ico" style="background:var(--gold-light)">🎓</div><div><h5>Scholarship Database</h5><p>Browse hundreds of merit and need-based scholarships</p></div><span class="res-arr">→</span></div>
+    <div class="res-item"><div class="res-ico" style="background:var(--cobalt-light)">💼</div><div><h5>Work-Study Opportunities</h5><p>On-campus and federal work-study program listings</p></div><span class="res-arr">→</span></div>
+    <div class="res-item"><div class="res-ico" style="background:var(--violet-light)">📊</div><div><h5>Cost of Attendance Calculator</h5><p>Estimate your total educational expenses and funding gap</p></div><span class="res-arr">→</span></div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="bottom-cta">
+    <div>
+      <h3>Return to Your Dashboard</h3>
+      <p>Continue planning your semester with our study tools and GPA tracker.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="index.html" class="btn btn-primary">Dashboard →</a>
+      <a href="financialAid.html" class="btn btn-gold">New Inquiry</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer class="site-footer">
+  <span>© 2026</span><span class="fdot">●</span><strong>EduAdvisor</strong><span class="fdot">●</span><span>All rights reserved.</span>
+</footer>
+
+<script>
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('ea_theme',t);document.getElementById('themeLightBtn').classList.toggle('active',t==='light');document.getElementById('themeDarkBtn').classList.toggle('active',t==='dark');}
+(function(){const t=localStorage.getItem('ea_theme')||'light';setTheme(t);})();
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._to);t._to=setTimeout(()=>t.classList.remove('show'),2800);}
+function copyRef(){const ref=document.getElementById('refCode').textContent;navigator.clipboard.writeText(ref).then(()=>showToast('✓ Reference number copied')).catch(()=>showToast(ref));}
+document.addEventListener('DOMContentLoaded',function(){
+  const ref=sessionStorage.getItem('aidRef')||'FA-'+Math.random().toString(36).substring(2,8).toUpperCase();
+  const name=sessionStorage.getItem('aidName')||'—';
+  const email=sessionStorage.getItem('aidEmail')||'—';
+  const id=sessionStorage.getItem('aidId')||'—';
+  const types=JSON.parse(sessionStorage.getItem('aidTypes')||'[]');
+  document.getElementById('refCode').textContent=ref;
+  document.getElementById('sumName').textContent=name;
+  document.getElementById('sumEmail').textContent=email;
+  document.getElementById('sumId').textContent=id;
+  document.getElementById('sumRef').textContent=ref;
+  document.getElementById('sumDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const typesEl=document.getElementById('sumTypes');
+  const colors=['badge-teal','badge-gold','badge-cobalt'];
+  if(types.length){typesEl.innerHTML=types.map((t,i)=>`<span class="badge ${colors[i%colors.length]}">${t}</span>`).join('');}
+  else{typesEl.textContent='Not specified';}
+});
+</script>
+</body>
+</html>

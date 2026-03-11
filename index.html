@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EduAdvisor — Academic Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1623;--ink-soft:#1e3048;--slate:#3a4f66;--muted:#6b7e94;--faint:#a8b8c8;--border:#dce4ee;--surface:#f4f7fb;--white:#ffffff;--teal:#0a8f82;--teal-mid:#0db5a5;--teal-light:#e6f8f6;--teal-glow:rgba(10,143,130,.11);--gold:#c9933a;--gold-dim:#b5821f;--gold-light:#fdf4e7;--ruby:#c0392b;--ruby-light:#fff5f4;--cobalt:#2563eb;--cobalt-light:#eff4ff;--violet:#7c3aed;--violet-light:#f3eeff;--nav-h:64px;--foot-h:48px;--r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:26px;--shadow-xs:0 1px 4px rgba(11,22,35,.06);--shadow-sm:0 2px 10px rgba(11,22,35,.08);--shadow-md:0 6px 24px rgba(11,22,35,.10);--shadow-lg:0 16px 56px rgba(11,22,35,.14);--shadow-xl:0 24px 64px rgba(11,22,35,.18);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Outfit',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1);}
+[data-theme="dark"]{--ink:#e8f0f8;--ink-soft:#c5d5e8;--slate:#8aa4bc;--muted:#607898;--faint:#4a6880;--border:rgba(255,255,255,.09);--surface:#0c1520;--white:#101c2c;--teal:#0ec4b0;--teal-mid:#13d9c4;--teal-light:rgba(14,196,176,.13);--teal-glow:rgba(14,196,176,.13);--gold:#e8a838;--gold-dim:#c9912f;--gold-light:rgba(232,168,56,.1);--ruby:#f05252;--ruby-light:rgba(240,82,82,.1);--cobalt:#4f8ef7;--cobalt-light:rgba(79,142,247,.1);--violet:#9b6dff;--violet-light:rgba(155,109,255,.1);--shadow-xs:0 1px 6px rgba(0,0,0,.35);--shadow-sm:0 3px 12px rgba(0,0,0,.4);--shadow-md:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 18px 60px rgba(0,0,0,.55);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--surface);color:var(--ink);min-height:100vh;padding-bottom:var(--foot-h);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:var(--font-b);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+
+/* ── NAV ── */
+.nav{height:var(--nav-h);background:var(--ink-soft);[data-theme=dark] &{background:#080f18;}display:flex;align-items:center;padding:0 1.75rem;gap:.75rem;box-shadow:0 1px 0 rgba(255,255,255,.05),0 4px 24px rgba(0,0,0,.3);position:sticky;top:0;z-index:400;transition:background .25s;}
+[data-theme="dark"] .nav{background:#080f18;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:var(--r-sm);display:grid;place-items:center;font-size:17px;box-shadow:0 2px 10px rgba(10,143,130,.35);}
+.nav-wordmark{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:#fff;}
+.nav-wordmark em{font-style:normal;color:var(--teal-mid);}
+.nav-spacer{flex:1;}
+.nav-links{display:flex;align-items:center;gap:3px;}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:.82rem;font-weight:500;color:#8a9eb5;transition:all .2s;}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-link.active{color:var(--teal-mid);background:rgba(13,181,165,.1);}
+/* theme toggle */
+.theme-toggle{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:3px;gap:2px;}
+.theme-opt{width:28px;height:28px;border:none;background:transparent;border-radius:100px;display:grid;place-items:center;font-size:.82rem;cursor:pointer;transition:all .18s;color:#8a9eb5;}
+.theme-opt.active{background:rgba(255,255,255,.14);color:#fff;}
+/* notif */
+.nav-notif-wrap{position:relative;}
+.nav-notif-btn{display:grid;width:36px;height:36px;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);color:#8a9eb5;font-size:1rem;cursor:pointer;transition:all .2s;position:relative;}
+.nav-notif-btn:hover{background:rgba(255,255,255,.14);color:#fff;}
+.notif-badge{position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--ruby);border-radius:50%;border:2px solid #0d1a28;display:none;}
+.notif-badge.show{display:block;}
+/* notif dropdown */
+.notif-dd{position:absolute;top:calc(100% + 10px);right:0;width:320px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);z-index:600;display:none;overflow:hidden;}
+.notif-dd.open{display:block;animation:ddFade .18s var(--ease);}
+.notif-dd-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border);}
+.notif-dd-head h4{font-size:.9rem;font-weight:700;color:var(--ink);}
+.notif-mark-all{font-size:.75rem;color:var(--teal);background:none;border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;}
+.notif-mark-all:hover{color:var(--teal-mid);}
+.notif-item{display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.notif-item:last-child{border-bottom:none;}
+.notif-item:hover{background:var(--surface);}
+.notif-item.unread{background:var(--teal-light);}
+.notif-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.notif-body h5{font-size:.81rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.notif-body p{font-size:.74rem;color:var(--muted);line-height:1.45;}
+.notif-time{font-size:.66rem;color:var(--faint);margin-top:3px;}
+/* profile */
+.nav-profile{position:relative;display:none;align-items:center;}
+.nav-avatar-btn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:4px 10px 4px 4px;cursor:pointer;transition:all .2s;color:#fff;}
+.nav-avatar-btn:hover{background:rgba(255,255,255,.14);}
+.nav-avatar{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;}
+.nav-uname{font-size:.8rem;font-weight:600;color:#d0dde8;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nav-chevron{font-size:.6rem;color:#8a9eb5;transition:transform .2s;}
+.nav-profile.open .nav-chevron{transform:rotate(180deg);}
+.profile-dropdown{position:absolute;top:calc(100% + 10px);right:0;width:230px;background:var(--ink-soft);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);z-index:600;display:none;overflow:hidden;}
+.nav-profile.open .profile-dropdown{display:block;animation:ddFade .18s var(--ease);}
+@keyframes ddFade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.pd-header{display:flex;align-items:center;gap:11px;padding:14px 16px 12px;}
+.pd-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:grid;place-items:center;font-size:.95rem;font-weight:700;color:#fff;}
+.pd-name{font-size:.88rem;font-weight:700;color:#fff;}
+.pd-email{font-size:.73rem;color:#6a8aaa;margin-top:1px;}
+.pd-major{font-size:.71rem;color:#4a6a8a;margin-top:1px;}
+.pd-divider{height:1px;background:rgba(255,255,255,.08);margin:2px 0;}
+.pd-item{display:flex;align-items:center;gap:9px;padding:9px 16px;font-size:.83rem;color:#b0c4d8;cursor:pointer;transition:all .2s;text-decoration:none;}
+.pd-item:hover{background:rgba(255,255,255,.07);color:#fff;}
+.pd-danger{color:#e88;}
+.pd-danger:hover{background:rgba(192,57,43,.15);color:#ff9999;}
+.nav-auth{display:flex;align-items:center;gap:8px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 24px;border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);text-decoration:none;white-space:nowrap;}
+.btn:disabled{opacity:.5;pointer-events:none;}
+.btn-sm{padding:7px 16px;font-size:.8rem;}
+.btn-lg{padding:12px 28px;font-size:.93rem;}
+.btn-full{width:100%;}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(10,143,130,.25);}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);box-shadow:0 5px 16px rgba(10,143,130,.3);}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:var(--gold-dim);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+.btn-ghost{background:rgba(255,255,255,.07);color:#b0c0d0;border:1px solid rgba(255,255,255,.12);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;}
+
+/* ── FORMS ── */
+.lbl{display:block;font-size:.72rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;}
+.ctrl{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--font-b);font-size:.875rem;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;}
+.ctrl::placeholder{color:var(--faint);}
+.ctrl:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+select.ctrl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7e94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;}
+.fg{margin-bottom:.9rem;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+@media(max-width:480px){.fg2{grid-template-columns:1fr;}}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-xs);transition:border-color .2s,box-shadow .2s;}
+.card:hover{box-shadow:var(--shadow-sm);}
+.cp{padding:1.5rem;}
+.ch{display:flex;align-items:center;gap:11px;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--border);}
+.ci{width:35px;height:35px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.92rem;flex-shrink:0;}
+.ci.t{background:var(--teal-light);} .ci.g{background:var(--gold-light);} .ci.c{background:var(--cobalt-light);} .ci.v{background:var(--violet-light);} .ci.r{background:var(--ruby-light);}
+.ct{font-family:var(--font-d);font-size:1.05rem;font-weight:600;color:var(--ink);}
+.cs{font-size:.73rem;color:var(--muted);margin-top:1px;}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:.71rem;font-weight:700;}
+.badge-teal{background:var(--teal-light);color:var(--teal);border:1px solid rgba(10,143,130,.18);}
+.badge-gold{background:var(--gold-light);color:var(--gold);}
+.badge-ruby{background:var(--ruby-light);color:var(--ruby);}
+.badge-cobalt{background:var(--cobalt-light);color:var(--cobalt);}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(var(--foot-h) + 14px);right:1.5rem;background:var(--ink-soft);color:#fff;padding:10px 16px;border-radius:var(--r-md);font-size:.82rem;box-shadow:var(--shadow-lg);border-left:3px solid var(--teal);transform:translateY(20px) scale(.97);opacity:0;transition:all .3s var(--ease);z-index:700;max-width:300px;pointer-events:none;}
+.toast.show{transform:translateY(0) scale(1);opacity:1;}
+.toast.toast-err{border-left-color:var(--ruby);}
+.toast.toast-ok{border-left-color:var(--teal);}
+
+/* FOOTER */
+.site-footer{position:fixed;bottom:0;left:0;right:0;height:var(--foot-h);z-index:400;background:var(--ink-soft);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:8px;}
+[data-theme="dark"] .site-footer{background:#080f18;}
+.site-footer span{color:#2e4259;font-size:.76rem;}
+.site-footer strong{color:#6a8aaa;font-weight:600;}
+.fdot{color:var(--teal);font-size:.42rem;vertical-align:middle;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(130deg,var(--ink) 0%,var(--ink-soft) 45%,#153555 100%);padding:4rem 2rem 3.5rem;position:relative;overflow:hidden;}
+.h-orb1{position:absolute;top:-120px;right:-60px;width:460px;height:460px;background:radial-gradient(circle,rgba(10,143,130,.14) 0%,transparent 65%);border-radius:50%;}
+.h-orb2{position:absolute;bottom:-100px;left:5%;width:300px;height:300px;background:radial-gradient(circle,rgba(201,147,58,.08) 0%,transparent 65%);border-radius:50%;}
+.hero-inner{position:relative;max-width:780px;margin:0 auto;text-align:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(13,181,165,.1);border:1px solid rgba(13,181,165,.25);color:var(--teal-mid);font-size:.72rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:1.4rem;}
+.hero h1{font-family:var(--font-d);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;color:#fff;line-height:1.12;margin-bottom:.9rem;}
+.hero h1 em{font-style:italic;color:var(--teal-mid);}
+.hero-sub{color:#8a9eb5;font-size:1rem;max-width:500px;margin:0 auto 2.2rem;line-height:1.75;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ── GUEST ── */
+#guestView{max-width:960px;margin:3rem auto;padding:0 1.5rem;}
+.gate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:2rem;}
+@media(max-width:680px){.gate-grid{grid-template-columns:1fr;}}
+.gate-feat{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.6rem;box-shadow:var(--shadow-sm);text-align:center;transition:transform .22s,box-shadow .22s;}
+.gate-feat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.gf-icon{width:52px;height:52px;border-radius:var(--r-md);display:grid;place-items:center;font-size:1.4rem;margin:0 auto .9rem;}
+.gate-feat h3{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.35rem;}
+.gate-feat p{font-size:.83rem;color:var(--muted);line-height:1.6;}
+.gate-cta{background:linear-gradient(135deg,var(--ink),var(--ink-soft));border-radius:var(--r-lg);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;box-shadow:var(--shadow-lg);}
+.gate-cta h2{font-family:var(--font-d);font-size:1.5rem;color:#fff;margin-bottom:.3rem;}
+.gate-cta p{color:#8a9eb5;font-size:.87rem;}
+.gate-btns{display:flex;gap:10px;flex-shrink:0;}
+
+/* ── DASHBOARD ── */
+#dashView{display:none;max-width:1140px;margin:0 auto;padding:2rem 1.5rem 3rem;}
+.d-greet{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap;}
+.d-greet h2{font-family:var(--font-d);font-size:1.75rem;font-weight:700;color:var(--ink);line-height:1.2;}
+.d-greet h2 span{color:var(--teal);}
+.d-greet p{font-size:.87rem;color:var(--muted);margin-top:.25rem;}
+.d-date{font-size:.78rem;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 13px;white-space:nowrap;box-shadow:var(--shadow-xs);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:1.75rem;}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.3rem;box-shadow:var(--shadow-xs);display:flex;align-items:center;gap:13px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--stat-color,var(--teal));}
+.s-ico{width:42px;height:42px;border-radius:var(--r-md);display:grid;place-items:center;font-size:1.15rem;flex-shrink:0;}
+.s-ico.t{background:var(--teal-light);} .s-ico.g{background:var(--gold-light);} .s-ico.c{background:var(--cobalt-light);} .s-ico.v{background:var(--violet-light);}
+.s-val{font-family:var(--font-d);font-size:1.6rem;font-weight:700;color:var(--ink);line-height:1;}
+.s-lbl{font-size:.72rem;color:var(--muted);margin-top:3px;font-weight:500;}
+.s-trend{font-size:.69rem;margin-top:2px;font-weight:600;}
+.s-trend.up{color:var(--teal);}
+.s-trend.warn{color:var(--gold);}
+
+/* GRID */
+.d-grid{display:grid;grid-template-columns:1fr 340px;gap:22px;}
+@media(max-width:920px){.d-grid{grid-template-columns:1fr;}}
+.d-left,.d-right{display:flex;flex-direction:column;gap:22px;}
+
+/* RESULT PANEL */
+.rp{background:linear-gradient(135deg,var(--teal-light),#d0f5f1);border:1.5px solid rgba(10,143,130,.2);border-radius:var(--r-md);padding:1rem 1.2rem;margin-top:.85rem;display:none;}
+.rp.show{display:block;animation:fadeUp .3s var(--ease);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.rp h4{font-family:var(--font-d);font-size:.95rem;color:var(--teal);margin-bottom:.55rem;font-weight:600;}
+.rp ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px;}
+.rp li{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;color:var(--ink-soft);line-height:1.55;}
+.rp li::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;flex-shrink:0;margin-top:7px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.7rem;}
+.tag{display:inline-flex;padding:2px 9px;border-radius:100px;font-size:.68rem;font-weight:600;background:rgba(10,143,130,.1);color:var(--teal);border:1px solid rgba(10,143,130,.18);}
+.sch-list{list-style:none;padding:0;display:flex;flex-direction:column;}
+.sch-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+.sch-item:last-child{border-bottom:none;}
+.sch-num{width:22px;height:22px;border-radius:50%;background:var(--teal-light);color:var(--teal);display:grid;place-items:center;font-size:.65rem;font-weight:700;flex-shrink:0;}
+.sch-badge{margin-left:auto;font-size:.68rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:2px 7px;}
+
+/* GPA */
+.gpa-big{text-align:center;padding:.8rem 0 .4rem;}
+.gpa-num{font-family:var(--font-d);font-size:3.4rem;font-weight:700;color:var(--teal);line-height:1;}
+.gpa-sub{font-size:.75rem;color:var(--muted);margin-top:3px;}
+.gpa-bar{height:7px;background:var(--border);border-radius:100px;overflow:hidden;margin:.85rem 0 .3rem;}
+.gpa-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-mid));border-radius:100px;transition:width .6s var(--ease);}
+.gpa-scale{display:flex;justify-content:space-between;font-size:.65rem;color:var(--faint);}
+.gpa-row{display:flex;gap:7px;margin-top:.8rem;align-items:center;}
+.gpa-row input,.gpa-row select{padding:7px 9px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.8rem;outline:none;transition:border-color .2s;background:var(--white);color:var(--ink);appearance:none;font-family:var(--font-b);}
+.gpa-row input:focus,.gpa-row select:focus{border-color:var(--teal);}
+.grade-log{display:flex;flex-direction:column;gap:4px;margin-top:.8rem;max-height:160px;overflow-y:auto;}
+.grade-entry{display:flex;align-items:center;gap:8px;padding:6px 9px;background:var(--surface);border-radius:var(--r-sm);font-size:.77rem;border:1px solid var(--border);}
+
+/* DEADLINES */
+.dl-list{display:flex;flex-direction:column;gap:8px;}
+.dl{display:flex;align-items:center;gap:11px;padding:.85rem;border-radius:var(--r-md);border:1px solid var(--border);background:var(--white);transition:border-color .2s,box-shadow .2s;}
+.dl:hover{border-color:rgba(10,143,130,.3);box-shadow:var(--shadow-xs);}
+.dl-bar{width:4px;height:40px;border-radius:3px;flex-shrink:0;}
+.dl h5{font-size:.83rem;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.dl p{font-size:.73rem;color:var(--muted);}
+.dl-days{margin-left:auto;text-align:right;flex-shrink:0;}
+.dl-days strong{display:block;font-family:var(--font-d);font-size:1.3rem;font-weight:700;line-height:1;}
+.dl-days span{font-size:.65rem;color:var(--muted);}
+
+/* ANNOUNCEMENTS */
+.ann-list{display:flex;flex-direction:column;gap:9px;}
+.ann{padding:.85rem 1rem;border-radius:var(--r-md);border-left:3px solid var(--border);}
+.ann.i{background:#fafcff;border-color:var(--cobalt);}
+.ann.w{background:var(--gold-light);border-color:var(--gold);}
+.ann.s{background:var(--teal-light);border-color:var(--teal);}
+[data-theme="dark"] .ann.i{background:var(--cobalt-light);}
+[data-theme="dark"] .ann.w{background:var(--gold-light);}
+[data-theme="dark"] .ann.s{background:var(--teal-light);}
+.ann-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.ann h5{font-size:.81rem;font-weight:700;color:var(--ink);}
+.ann p{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.ann-date{font-size:.67rem;color:var(--faint);}
+
+/* QUICK ACTIONS */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.qa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:.9rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:all .2s;text-align:center;text-decoration:none;}
+.qa:hover{background:var(--teal-light);border-color:rgba(10,143,130,.3);}
+.qa-ico{font-size:1.25rem;}
+.qa-lbl{font-size:.73rem;font-weight:600;color:var(--slate);}
+.qa:hover .qa-lbl{color:var(--teal);}
+
+/* AID BANNER */
+.aid-banner{background:linear-gradient(135deg,var(--ink),var(--ink-soft));border-radius:var(--r-lg);padding:1.5rem;position:relative;overflow:hidden;}
+.aid-orb{position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(10,143,130,.2) 0%,transparent 70%);border-radius:50%;}
+.aid-banner h3{font-family:var(--font-d);color:#fff;font-size:1.05rem;margin-bottom:.3rem;}
+.aid-banner p{font-size:.78rem;color:#8a9eb5;margin-bottom:.9rem;line-height:1.55;}
+
+/* PROFILE */
+.profile-avatar-wrap{display:flex;align-items:center;gap:16px;margin-bottom:1.1rem;}
+.profile-avatar-big{width:64px;height:64px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(10,143,130,.3);}
+.profile-fullname{font-family:var(--font-d);font-size:1.2rem;font-weight:700;color:var(--ink);}
+.profile-major{font-size:.78rem;color:var(--muted);margin-top:2px;}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem;}
+.pstat{text-align:center;}
+.pstat span{display:block;font-family:var(--font-d);font-size:1.15rem;font-weight:700;color:var(--teal);}
+.pstat small{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+
+/* DEGREE PROGRESS */
+.deg-track{margin-top:.85rem;}
+.deg-row{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-bottom:.4rem;}
+.deg-row strong{color:var(--ink);font-weight:700;}
+.deg-bar{height:10px;background:var(--border);border-radius:100px;overflow:hidden;position:relative;}
+.deg-fill{height:100%;background:linear-gradient(90deg,var(--violet),#a855f7);border-radius:100px;transition:width .8s var(--ease);}
+.deg-segments{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.85rem;}
+.deg-seg{text-align:center;padding:.6rem .4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);}
+.deg-seg span{display:block;font-family:var(--font-d);font-size:1.05rem;font-weight:700;}
+.deg-seg small{font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+
+/* CALENDAR */
+.tab-bar{display:flex;gap:4px;margin-bottom:1rem;}
+.tab-btn{padding:6px 13px;border-radius:var(--r-sm);font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;border:1px solid transparent;}
+.tab-btn.active{background:var(--teal-light);color:var(--teal);border-color:rgba(10,143,130,.2);}
+.tab-btn:hover:not(.active){background:var(--surface);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+.cal-month{font-family:var(--font-d);font-size:.98rem;font-weight:600;color:var(--ink);}
+.cal-nav{width:28px;height:28px;border:1px solid var(--border);background:var(--white);border-radius:var(--r-xs);display:grid;place-items:center;color:var(--muted);cursor:pointer;font-size:.8rem;transition:all .15s;}
+.cal-nav:hover{border-color:var(--teal);color:var(--teal);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:.5rem;}
+.cal-day-head{text-align:center;font-size:.62rem;font-weight:700;color:var(--faint);text-transform:uppercase;padding:4px 0;}
+.cal-day{aspect-ratio:1;display:grid;place-items:center;font-size:.76rem;border-radius:50%;cursor:pointer;transition:all .15s;color:var(--muted);position:relative;}
+.cal-day:hover{background:var(--surface);color:var(--ink);}
+.cal-day.today{background:var(--teal);color:#fff;font-weight:700;}
+.cal-day.has-event::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.cal-day.today.has-event::after{background:#fff;}
+.cal-day.other-month{color:var(--border);pointer-events:none;}
+.cal-event-list{margin-top:.5rem;display:flex;flex-direction:column;gap:5px;}
+.cal-ev{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);font-size:.77rem;}
+.cal-ev-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.cal-ev-title{color:var(--ink-soft);font-weight:500;}
+.cal-ev-date{margin-left:auto;color:var(--faint);font-size:.7rem;}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:.85rem;}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:.85rem;pointer-events:none;}
+.search-input{width:100%;padding:9px 12px 9px 36px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--font-b);font-size:.86rem;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;}
+.search-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.85rem;}
+.filter-chip{padding:4px 12px;border-radius:100px;font-size:.72rem;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;}
+.filter-chip.active,.filter-chip:hover{background:var(--teal-light);border-color:rgba(10,143,130,.25);color:var(--teal);}
+.course-results{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow-y:auto;}
+.course-item{display:flex;align-items:center;gap:11px;padding:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:all .15s;}
+.course-item:hover{border-color:rgba(10,143,130,.3);background:var(--teal-light);}
+.course-code{font-size:.69rem;font-weight:700;color:var(--teal);font-family:monospace;min-width:56px;}
+.course-name{font-size:.83rem;font-weight:600;color:var(--ink);}
+.course-desc{font-size:.71rem;color:var(--muted);margin-top:1px;}
+.course-cr{margin-left:auto;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:100px;padding:2px 8px;flex-shrink:0;}
+
+/* SECTION SEPARATOR */
+.section-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;}
+.section-eyebrow h3{font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--ink);}
+.sep-line{flex:1;height:1px;background:var(--border);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-emblem">🎓</div>
+    <span class="nav-wordmark">Edu<em>Advisor</em></span>
+  </a>
+  <div class="nav-spacer"></div>
+  <div class="nav-links" id="navLinks">
+    <a class="nav-link active" href="index.html">Dashboard</a>
+    <a class="nav-link" href="financialAid.html">Financial Aid</a>
+    <a class="nav-link" href="profile.html">Profile</a>
+  </div>
+  <!-- Dark/Light Toggle -->
+  <div class="theme-toggle">
+    <button class="theme-opt active" id="themeLightBtn" onclick="setTheme('light')" title="Light mode">☀️</button>
+    <button class="theme-opt" id="themeDarkBtn" onclick="setTheme('dark')" title="Dark mode">🌙</button>
+  </div>
+  <!-- Notifications -->
+  <div class="nav-notif-wrap" id="navNotifWrap" style="display:none">
+    <button class="nav-notif-btn" id="navNotifBtn" onclick="toggleNotif()" title="Notifications">
+      🔔<span class="notif-badge" id="notifBadge"></span>
+    </button>
+    <div class="notif-dd" id="notifDd">
+      <div class="notif-dd-head">
+        <h4>Notifications</h4>
+        <button class="notif-mark-all" onclick="markAllRead()">Mark all read</button>
+      </div>
+      <div id="notifList"></div>
+    </div>
+  </div>
+  <!-- Profile -->
+  <div class="nav-profile" id="navProfile">
+    <button class="nav-avatar-btn" onclick="toggleProfileMenu()">
+      <div class="nav-avatar" id="navAvatar"></div>
+      <span class="nav-uname" id="navUname"></span>
+      <span class="nav-chevron">▾</span>
+    </button>
+    <div class="profile-dropdown" id="profileDropdown">
+      <div class="pd-header">
+        <div class="pd-avatar" id="pdAvatar"></div>
+        <div>
+          <div class="pd-name" id="pdName"></div>
+          <div class="pd-email" id="pdEmail"></div>
+          <div class="pd-major" id="pdMajor"></div>
+        </div>
+      </div>
+      <div class="pd-divider"></div>
+      <a class="pd-item" href="index.html">🏠 Dashboard</a>
+      <a class="pd-item" href="profile.html">👤 My Profile</a>
+      <a class="pd-item" href="financialAid.html">💰 Financial Aid</a>
+      <div class="pd-divider"></div>
+      <a class="pd-item pd-danger" onclick="doLogout()">↩ Sign Out</a>
+    </div>
+  </div>
+  <div class="nav-auth" id="navAuth">
+    <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+    <a href="signup.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="h-orb1"></div><div class="h-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✦ Your Complete Academic Hub</div>
+    <h1>Navigate Your <em>Academic Journey</em><br>With Confidence</h1>
+    <p class="hero-sub">Personalized study plans, smart scheduling, GPA tracking, and financial aid — beautifully unified.</p>
+    <div class="hero-cta" id="heroCta">
+      <a href="signup.html" class="btn btn-gold btn-lg">Create Free Account</a>
+      <a href="login.html" class="btn btn-ghost btn-lg">Sign In →</a>
+    </div>
+  </div>
+</div>
+
+<!-- GUEST VIEW -->
+<div id="guestView">
+  <div class="gate-grid">
+    <div class="gate-feat"><div class="gf-icon" style="background:var(--teal-light)">💡</div><h3>Smart Study Plans</h3><p>Personalized roadmaps for your major with milestone tracking and course recommendations by year.</p></div>
+    <div class="gate-feat"><div class="gf-icon" style="background:var(--gold-light)">📅</div><h3>Semester Scheduling</h3><p>Auto-generate your ideal course schedule based on credits, load preference, and delivery mode.</p></div>
+    <div class="gate-feat"><div class="gf-icon" style="background:var(--cobalt-light)">📊</div><h3>GPA Tracker</h3><p>Log grades, track your cumulative GPA in real time, and get a visual of your academic standing.</p></div>
+  </div>
+  <div class="gate-cta">
+    <div><h2>Ready to take control of your academic future?</h2><p>Join thousands of students already using EduAdvisor to plan, track, and succeed.</p></div>
+    <div class="gate-btns">
+      <a href="signup.html" class="btn btn-gold">Get Started Free</a>
+      <a href="login.html" class="btn btn-ghost">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashView">
+  <div class="d-greet">
+    <div>
+      <h2>Good <span id="tGreet">morning</span>, <span id="dName">Student</span> 👋</h2>
+      <p>Here's your academic overview for this semester.</p>
+    </div>
+    <div class="d-date" id="dateStr"></div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="stats">
+    <div class="stat" style="--stat-color:var(--teal)"><div class="s-ico t">📊</div><div><div class="s-val" id="sGPA">—</div><div class="s-lbl">Cumulative GPA</div><div class="s-trend up" id="gpaTrend"></div></div></div>
+    <div class="stat" style="--stat-color:var(--gold)"><div class="s-ico g">✅</div><div><div class="s-val" id="sCreds">0</div><div class="s-lbl">Credits Logged</div><div class="s-trend up" id="credTrend"></div></div></div>
+    <div class="stat" style="--stat-color:var(--ruby)"><div class="s-ico" style="background:var(--ruby-light)">⏰</div><div><div class="s-val">3</div><div class="s-lbl">Upcoming Deadlines</div><div class="s-trend warn">Nearest in 7 days</div></div></div>
+    <div class="stat" style="--stat-color:var(--violet)"><div class="s-ico v">🎯</div><div><div class="s-val" id="sProg">0%</div><div class="s-lbl">Degree Progress</div><div class="s-trend up" id="progTrend"></div></div></div>
+  </div>
+
+  <div class="d-grid">
+    <!-- LEFT -->
+    <div class="d-left">
+
+      <!-- Study Plan -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci t">💡</div><div><div class="ct">Study Plan Generator</div><div class="cs">Full personalized roadmap for your major &amp; year</div></div></div>
+        <div class="fg2" style="margin-bottom:.85rem">
+          <div class="fg" style="margin:0"><label class="lbl">Major</label>
+            <select class="ctrl" id="majSel"><option value="">— Select major —</option><option value="cs">Computer Science</option><option value="biz">Business Administration</option><option value="is">Information Systems</option><option value="dae">Data Analytics Engineering</option></select>
+          </div>
+          <div class="fg" style="margin:0"><label class="lbl">Current Year</label>
+            <select class="ctrl" id="yrSel"><option value="1">Freshman (Year 1)</option><option value="2">Sophomore (Year 2)</option><option value="3">Junior (Year 3)</option><option value="4">Senior (Year 4)</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="genPlan()">⚡ Generate My Study Plan</button>
+        <div class="rp" id="planRp"><h4 id="planTit"></h4><ul id="planUl"></ul><div class="tags" id="planTags"></div></div>
+      </div></div>
+
+      <!-- Schedule Builder -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci g">📅</div><div><div class="ct">Semester Schedule Builder</div><div class="cs">Courses tailored to your progress &amp; preferences</div></div></div>
+        <div class="fg2">
+          <div class="fg"><label class="lbl">Credits Completed</label><input type="number" class="ctrl" id="creds" placeholder="e.g. 45" min="0" max="200" oninput="updStats()"></div>
+          <div class="fg"><label class="lbl">Semester</label><select class="ctrl" id="semSel"><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option></select></div>
+          <div class="fg"><label class="lbl">Credit Load</label><select class="ctrl" id="loadSel"><option value="full">Full-time (15 cr)</option><option value="part">Part-time (9 cr)</option><option value="light">Light (6 cr)</option></select></div>
+          <div class="fg"><label class="lbl">Delivery Mode</label><select class="ctrl" id="modeSel"><option value="In-Person">In-Person</option><option value="Online">Online</option><option value="Hybrid">Hybrid</option></select></div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="buildSched()">🗓 Build My Schedule</button>
+        <div class="rp" id="schedRp"><h4 id="schedTit"></h4><ul class="sch-list" id="schedUl"></ul></div>
+      </div></div>
+
+      <!-- GPA Tracker -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci c">📈</div><div><div class="ct">GPA Tracker</div><div class="cs">Real-time cumulative GPA calculator</div></div></div>
+        <div class="gpa-big"><div class="gpa-num" id="gpaNum">—</div><div class="gpa-sub">Cumulative GPA (4.0 scale)</div></div>
+        <div class="gpa-bar"><div class="gpa-fill" id="gpaBar" style="width:0%"></div></div>
+        <div class="gpa-scale"><span>0.0</span><span>1.0</span><span>2.0</span><span>3.0</span><span>4.0</span></div>
+        <p class="lbl" style="margin-top:.85rem;margin-bottom:.45rem">Add a course grade</p>
+        <div class="gpa-row">
+          <input id="gcName" placeholder="Course name" style="flex:2">
+          <select id="gcCr"><option value="1">1 cr</option><option value="2">2 cr</option><option value="3" selected>3 cr</option><option value="4">4 cr</option></select>
+          <select id="gcGr"><option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3.0">B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2.0">C (2.0)</option><option value="1.0">D (1.0)</option><option value="0.0">F (0.0)</option></select>
+          <button class="btn btn-primary btn-sm" onclick="addGrade()">+ Add</button>
+        </div>
+        <div class="grade-log" id="gradeLog"></div>
+      </div></div>
+
+      <!-- Course Catalog Search (NEW) -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci v">🔍</div><div><div class="ct">Course Catalog</div><div class="cs">Search and explore available courses</div></div></div>
+        <div class="search-wrap">
+          <span class="search-ico">🔍</span>
+          <input class="search-input" id="courseSearch" type="text" placeholder="Search by course name, code, or topic…" oninput="searchCourses()">
+        </div>
+        <div class="filter-chips" id="filterChips">
+          <button class="filter-chip active" data-dept="all" onclick="setDeptFilter(this,'all')">All</button>
+          <button class="filter-chip" data-dept="cs" onclick="setDeptFilter(this,'cs')">CS</button>
+          <button class="filter-chip" data-dept="biz" onclick="setDeptFilter(this,'biz')">Business</button>
+          <button class="filter-chip" data-dept="is" onclick="setDeptFilter(this,'is')">IS</button>
+          <button class="filter-chip" data-dept="dae" onclick="setDeptFilter(this,'dae')">Data</button>
+          <button class="filter-chip" data-dept="math" onclick="setDeptFilter(this,'math')">Math</button>
+        </div>
+        <div class="course-results" id="courseResults"></div>
+      </div></div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT -->
+    <div class="d-right">
+
+      <!-- Profile Card -->
+      <div class="card" id="profileCard" style="display:none"><div class="cp">
+        <div class="ch"><div class="ci t">👤</div><div><div class="ct">My Profile</div><div class="cs">Your account information</div></div></div>
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-big" id="profileAvatarBig"></div>
+          <div>
+            <div class="profile-fullname" id="profileFullname"></div>
+            <div class="profile-major" id="profileMajorDisplay"></div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:.5rem">
+              <a href="profile.html" class="btn btn-primary btn-sm">👤 View Full Profile</a>
+              <button class="btn btn-outline btn-sm" onclick="toggleEditProfile()">✏️ Quick Edit</button>
+            </div>
+          </div>
+        </div>
+        <div id="profileEdit" style="display:none;border-top:1px solid var(--border);margin-top:.9rem;padding-top:.9rem;">
+          <div class="fg"><label class="lbl">Display Name</label><input class="ctrl" type="text" id="peName" placeholder="Your name"></div>
+          <div class="fg"><label class="lbl">Email</label><input class="ctrl" type="email" id="peEmail" placeholder="your@email.com"></div>
+          <div class="fg"><label class="lbl">Major</label>
+            <select class="ctrl" id="peMajor"><option value="">— Select —</option><option>Computer Science</option><option>Business Administration</option><option>Information Systems</option><option>Data Analytics Engineering</option></select>
+          </div>
+          <div class="fg"><label class="lbl">Year of Study</label>
+            <select class="ctrl" id="peYear"><option value="Freshman">Freshman</option><option value="Sophomore">Sophomore</option><option value="Junior">Junior</option><option value="Senior">Senior</option></select>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:.4rem">
+            <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleEditProfile()">Cancel</button>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat"><span id="psMajor">—</span><small>Major</small></div>
+          <div class="pstat"><span id="psYear">—</span><small>Year</small></div>
+          <div class="pstat"><span id="psGPA">—</span><small>GPA</small></div>
+        </div>
+      </div></div>
+
+      <!-- Degree Progress (NEW) -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci v">🎓</div><div><div class="ct">Degree Progress</div><div class="cs">Track your path to graduation</div></div></div>
+        <div class="deg-track">
+          <div class="deg-row"><span>Progress toward 120 credits</span><strong id="degPct">0%</strong></div>
+          <div class="deg-bar"><div class="deg-fill" id="degFill" style="width:0%"></div></div>
+          <div class="deg-segments">
+            <div class="deg-seg"><span id="degEarned" style="color:var(--teal)">0</span><small>Earned</small></div>
+            <div class="deg-seg"><span id="degLeft" style="color:var(--gold)">120</span><small>Remaining</small></div>
+            <div class="deg-seg"><span style="color:var(--violet)">120</span><small>Required</small></div>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- Calendar & Deadlines (NEW) -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci r">📆</div><div><div class="ct">Calendar &amp; Deadlines</div><div class="cs">Important academic dates</div></div></div>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab(this,'calTab')">📅 Calendar</button>
+          <button class="tab-btn" onclick="switchTab(this,'dlTab')">⏰ Deadlines</button>
+        </div>
+        <!-- Calendar Panel -->
+        <div class="tab-panel active" id="calTab">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="calNav(-1)">‹</button>
+            <span class="cal-month" id="calMonth"></span>
+            <button class="cal-nav" onclick="calNav(1)">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-event-list" id="calEventList"></div>
+        </div>
+        <!-- Deadlines Panel -->
+        <div class="tab-panel" id="dlTab">
+          <div class="dl-list">
+            <div class="dl"><div class="dl-bar" style="background:var(--ruby)"></div><div><h5>FAFSA Renewal</h5><p>Financial Aid Office</p></div><div class="dl-days"><strong style="color:var(--ruby)">7</strong><span>days</span></div></div>
+            <div class="dl"><div class="dl-bar" style="background:var(--gold)"></div><div><h5>Course Registration</h5><p>Fall Semester Opens</p></div><div class="dl-days"><strong style="color:var(--gold)">14</strong><span>days</span></div></div>
+            <div class="dl"><div class="dl-bar" style="background:var(--teal)"></div><div><h5>Scholarship Application</h5><p>Merit Award — Spring</p></div><div class="dl-days"><strong style="color:var(--teal)">21</strong><span>days</span></div></div>
+            <div class="dl"><div class="dl-bar" style="background:var(--cobalt)"></div><div><h5>Add/Drop Deadline</h5><p>Academic Calendar</p></div><div class="dl-days"><strong style="color:var(--cobalt)">9</strong><span>days</span></div></div>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- Quick Actions -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci v">⚡</div><div><div class="ct">Quick Actions</div></div></div>
+        <div class="qa-grid">
+          <a href="financialAid.html" class="qa"><div class="qa-ico">💰</div><div class="qa-lbl">Financial Aid</div></a>
+          <div class="qa" onclick="window.print()"><div class="qa-ico">🖨️</div><div class="qa-lbl">Print Schedule</div></div>
+          <div class="qa" onclick="exportPlan()"><div class="qa-ico">📤</div><div class="qa-lbl">Export Plan</div></div>
+          <div class="qa" onclick="resetAll()"><div class="qa-ico">🔄</div><div class="qa-lbl">Reset Data</div></div>
+        </div>
+      </div></div>
+
+      <!-- Announcements -->
+      <div class="card"><div class="cp">
+        <div class="ch"><div class="ci g">📢</div><div><div class="ct">Announcements</div><div class="cs">Latest from the Registrar</div></div></div>
+        <div class="ann-list">
+          <div class="ann w"><div class="ann-top"><h5>Add/Drop Deadline Approaching</h5><span class="ann-date">Mar 10</span></div><p>Last day to add or drop courses without academic penalty is March 15th.</p></div>
+          <div class="ann s"><div class="ann-top"><h5>Spring Dean's List Published</h5><span class="ann-date">Mar 5</span></div><p>Congratulations to all students who earned a 3.5+ GPA last semester.</p></div>
+          <div class="ann i"><div class="ann-top"><h5>New Advising Hours</h5><span class="ann-date">Mar 1</span></div><p>Academic advisors now available for virtual appointments on Fridays.</p></div>
+        </div>
+      </div></div>
+
+      <!-- Aid Banner -->
+      <div class="aid-banner">
+        <div class="aid-orb"></div>
+        <div style="font-size:1.5rem;margin-bottom:.55rem">💰</div>
+        <h3>Need Financial Assistance?</h3>
+        <p>Our advisors respond within 2–3 business days with personalized funding options.</p>
+        <a href="financialAid.html" class="btn btn-gold btn-sm">Apply for Aid →</a>
+      </div>
+
+    </div><!-- /right -->
+  </div>
+</div><!-- /dashView -->
+
+<div class="toast" id="toast"></div>
+<footer class="site-footer">
+  <span>© 2026</span><span class="fdot">●</span><strong>EduAdvisor</strong><span class="fdot">●</span><span>All rights reserved.</span>
+</footer>
+
+<script>
+/* ══ THEME ══ */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('ea_theme',t);
+  document.getElementById('themeLightBtn').classList.toggle('active',t==='light');
+  document.getElementById('themeDarkBtn').classList.toggle('active',t==='dark');
+}
+(function(){const t=localStorage.getItem('ea_theme')||'light';setTheme(t);})();
+
+/* ══ UTILITIES ══ */
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast toast-'+type+' show';
+  clearTimeout(t._to);t._to=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function doLogout(){localStorage.removeItem('loggedIn');localStorage.removeItem('username');location.reload();}
+
+/* ══ NOTIFICATIONS ══ */
+const NOTIFS=[
+  {id:1,title:'FAFSA Renewal Due Soon',text:'Your FAFSA renewal is due in 7 days.',time:'2h ago',color:'var(--ruby)',unread:true},
+  {id:2,title:"Spring Dean's List Published",text:'Check if you qualify — 3.5+ GPA required.',time:'1d ago',color:'var(--teal)',unread:true},
+  {id:3,title:'New Scholarship Available',text:'Merit Award applications now open.',time:'2d ago',color:'var(--gold)',unread:true},
+  {id:4,title:'Schedule Builder Updated',text:'New courses added for Fall semester.',time:'3d ago',color:'var(--cobalt)',unread:false},
+];
+function renderNotifs(){
+  const unread=NOTIFS.filter(n=>n.unread).length;
+  const badge=document.getElementById('notifBadge');
+  badge.classList.toggle('show',unread>0);
+  document.getElementById('notifList').innerHTML=NOTIFS.map(n=>`
+    <div class="notif-item ${n.unread?'unread':''}" onclick="readNotif(${n.id})">
+      <div class="notif-dot" style="background:${n.color}"></div>
+      <div class="notif-body"><h5>${n.title}</h5><p>${n.text}</p><div class="notif-time">${n.time}</div></div>
+    </div>`).join('');
+}
+function readNotif(id){const n=NOTIFS.find(x=>x.id===id);if(n){n.unread=false;renderNotifs();}}
+function markAllRead(){NOTIFS.forEach(n=>n.unread=false);renderNotifs();}
+function toggleNotif(){
+  document.getElementById('notifDd').classList.toggle('open');
+  document.getElementById('navProfile').classList.remove('open');
+}
+
+/* ══ PROFILE NAV ══ */
+function toggleProfileMenu(){
+  document.getElementById('navProfile').classList.toggle('open');
+  document.getElementById('notifDd').classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  const np=document.getElementById('navProfile');
+  const nw=document.getElementById('navNotifWrap');
+  if(np&&!np.contains(e.target))np.classList.remove('open');
+  if(nw&&!nw.contains(e.target))document.getElementById('notifDd').classList.remove('open');
+});
+
+/* ══ CALENDAR ══ */
+let calDate=new Date();
+const EVENTS=[
+  {date:new Date(2026,2,13),title:'Add/Drop Deadline',color:'var(--gold)'},
+  {date:new Date(2026,2,15),title:'FAFSA Due',color:'var(--ruby)'},
+  {date:new Date(2026,2,20),title:'Registration Opens',color:'var(--teal)'},
+  {date:new Date(2026,2,27),title:'Scholarship Deadline',color:'var(--cobalt)'},
+  {date:new Date(2026,3,1),title:'Spring Midterms',color:'var(--violet)'},
+];
+function renderCal(){
+  const m=calDate.getMonth(),y=calDate.getFullYear();
+  document.getElementById('calMonth').textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const days=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let html=days.map(d=>`<div class="cal-day-head">${d}</div>`).join('');
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<first;i++){const d=new Date(y,m,0).getDate()-first+i+1;html+=`<div class="cal-day other-month">${d}</div>`;}
+  for(let d=1;d<=last;d++){
+    const isT=today.getDate()===d&&today.getMonth()===m&&today.getFullYear()===y;
+    const hasE=EVENTS.some(e=>e.date.getDate()===d&&e.date.getMonth()===m&&e.date.getFullYear()===y);
+    html+=`<div class="cal-day${isT?' today':''}${hasE?' has-event':''}" onclick="showDayEvents(${y},${m},${d})">${d}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+  const monthEvs=EVENTS.filter(e=>e.date.getMonth()===m&&e.date.getFullYear()===y);
+  document.getElementById('calEventList').innerHTML=monthEvs.length?monthEvs.map(e=>`<div class="cal-ev"><div class="cal-ev-dot" style="background:${e.color}"></div><span class="cal-ev-title">${e.title}</span><span class="cal-ev-date">${e.date.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div>`).join(''):'<p style="font-size:.75rem;color:var(--faint);text-align:center;padding:.3rem">No events this month</p>';
+}
+function showDayEvents(y,m,d){
+  const evs=EVENTS.filter(e=>e.date.getDate()===d&&e.date.getMonth()===m&&e.date.getFullYear()===y);
+  if(evs.length)showToast(evs.map(e=>e.title).join(' · '));
+}
+function calNav(dir){calDate.setMonth(calDate.getMonth()+dir);renderCal();}
+function switchTab(btn,pid){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(pid).classList.add('active');
+}
+
+/* ══ COURSE CATALOG ══ */
+const COURSES=[
+  {code:'CS101',name:'Intro to Programming',dept:'cs',cr:3,desc:'Python fundamentals, logic, functions'},
+  {code:'CS201',name:'Data Structures',dept:'cs',cr:3,desc:'Arrays, trees, graphs, complexity'},
+  {code:'CS301',name:'Algorithms',dept:'cs',cr:3,desc:'Sorting, searching, Big-O analysis'},
+  {code:'CS401',name:'Operating Systems',dept:'cs',cr:3,desc:'Processes, threads, memory management'},
+  {code:'CS450',name:'Machine Learning',dept:'cs',cr:3,desc:'Supervised & unsupervised learning'},
+  {code:'BIZ101',name:'Business Foundations',dept:'biz',cr:3,desc:'Industry overview, career paths'},
+  {code:'BIZ201',name:'Financial Accounting',dept:'biz',cr:3,desc:'Balance sheets, income statements'},
+  {code:'BIZ301',name:'Corporate Finance',dept:'biz',cr:3,desc:'NPV, risk analysis, valuation'},
+  {code:'IS201',name:'Database Management',dept:'is',cr:3,desc:'SQL, ERDs, normalization'},
+  {code:'IS301',name:'Network Security',dept:'is',cr:3,desc:'Firewalls, VPNs, threat modeling'},
+  {code:'DAE201',name:'Python for Data',dept:'dae',cr:3,desc:'pandas, NumPy, Jupyter notebooks'},
+  {code:'DAE301',name:'Machine Learning I',dept:'dae',cr:3,desc:'scikit-learn, regression, classification'},
+  {code:'MATH201',name:'Calculus I',dept:'math',cr:4,desc:'Limits, derivatives, integrals'},
+  {code:'MATH202',name:'Calculus II',dept:'math',cr:4,desc:'Series, multivariable, applications'},
+  {code:'MATH301',name:'Discrete Math',dept:'math',cr:3,desc:'Logic, sets, proofs, graph theory'},
+  {code:'MATH401',name:'Linear Algebra',dept:'math',cr:3,desc:'Matrices, vectors, eigenvalues'},
+];
+let deptFilter='all';
+function setDeptFilter(el,dept){
+  deptFilter=dept;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');searchCourses();
+}
+function searchCourses(){
+  const q=(document.getElementById('courseSearch').value||'').toLowerCase();
+  let list=COURSES.filter(c=>deptFilter==='all'||c.dept===deptFilter);
+  if(q)list=list.filter(c=>c.code.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q));
+  const el=document.getElementById('courseResults');
+  if(!list.length){el.innerHTML='<p style="text-align:center;font-size:.8rem;color:var(--faint);padding:1rem">No courses found</p>';return;}
+  el.innerHTML=list.map(c=>`<div class="course-item" onclick="showToast('${c.name} (${c.cr} cr) noted ✓')"><span class="course-code">${c.code}</span><div><div class="course-name">${c.name}</div><div class="course-desc">${c.desc}</div></div><span class="course-cr">${c.cr} cr</span></div>`).join('');
+}
+
+/* ══ GPA ══ */
+let grades=JSON.parse(localStorage.getItem('edu_grades')||'[]');
+function recalc(){
+  const gpaEl=document.getElementById('gpaNum');const barEl=document.getElementById('gpaBar');
+  if(!grades.length){gpaEl.textContent='—';barEl.style.width='0%';document.getElementById('sGPA').textContent='—';document.getElementById('gpaTrend').textContent='';return;}
+  const pts=grades.reduce((s,g)=>s+g.grade*g.cr,0);const cr=grades.reduce((s,g)=>s+g.cr,0);
+  const gpa=(pts/cr).toFixed(2);gpaEl.textContent=gpa;barEl.style.width=(parseFloat(gpa)/4*100)+'%';
+  document.getElementById('sGPA').textContent=gpa;
+  document.getElementById('gpaTrend').textContent=parseFloat(gpa)>=3.5?'↑ Dean\'s List range':parseFloat(gpa)>=3.0?'↑ Good standing':'';
+  document.getElementById('psGPA').textContent=gpa;
+}
+function renderLog(){
+  const el=document.getElementById('gradeLog');
+  if(!grades.length){el.innerHTML='<p style="font-size:.76rem;color:var(--muted);text-align:center;padding:.4rem">No courses added yet.</p>';return;}
+  el.innerHTML=grades.slice().reverse().map((g,ri)=>`<div class="grade-entry"><span style="flex:1;font-weight:500">${g.name}</span><span style="color:var(--muted)">${g.cr}cr</span><span style="font-weight:700;color:var(--teal)">${g.gradeStr}</span><button onclick="removeGrade(${grades.length-1-ri})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem;padding:0;line-height:1">×</button></div>`).join('');
+}
+function addGrade(){
+  const name=document.getElementById('gcName').value.trim()||'Course';
+  const cr=parseInt(document.getElementById('gcCr').value);
+  const grade=parseFloat(document.getElementById('gcGr').value);
+  const gradeStr=document.getElementById('gcGr').selectedOptions[0].text.split(' ')[0];
+  grades.push({name,cr,grade,gradeStr});localStorage.setItem('edu_grades',JSON.stringify(grades));
+  document.getElementById('gcName').value='';recalc();renderLog();showToast('Grade added ✓');
+}
+function removeGrade(i){grades.splice(i,1);localStorage.setItem('edu_grades',JSON.stringify(grades));recalc();renderLog();}
+
+/* ══ STUDY PLAN ══ */
+const PLANS={cs:{title:'Computer Science',1:{label:'Freshman Year — Building the Foundation',focus:'Establish core CS fundamentals and mathematical reasoning.',steps:['CS101 Introduction to Programming — Python basics, control flow, functions','Discrete Mathematics — logic, sets, proofs, graph theory','Calculus I & II — essential for algorithms and ML coursework ahead','Introduction to Computer Systems — binary, memory, basic architecture','CS Lab & Study Groups — form habits early; join ACM or coding club','Goal: finish the year with a solid Python foundation and 30+ credits'],tags:['Python','Discrete Math','Calculus','Logic','CS101']},2:{label:'Sophomore Year — Core Engineering Skills',focus:'Tackle the hardest fundamentals: data structures, algorithms, and databases.',steps:['Data Structures & Algorithms — arrays, trees, graphs, sorting, Big-O','Database Systems — relational model, SQL, normalization, transactions','SWE632 Software Engineering — Agile, version control, design patterns','Computer Organization — assembly language, CPU architecture, memory hierarchy','Side project: build a full-stack web app and push it to GitHub','Goal: secure a summer internship; aim for 60+ total credits'],tags:['Java','SQL','Git','Algorithms','OOP','Agile']},3:{label:'Junior Year — Systems & Specialization',focus:'Deep-dive into systems and begin your specialization track.',steps:['Operating Systems — processes, threads, scheduling, virtual memory','Computer Networks — TCP/IP, routing, sockets, HTTP internals','Software Architecture — microservices, design patterns, scalability','Elective Track — choose AI/ML (CS450) or Systems (CS480)','Summer internship at a software company — aim for FAANG or top startup','Goal: complete 90+ credits; finalize capstone topic by end of year'],tags:['C/C++','Networks','OS','Architecture','AI/ML']},4:{label:'Senior Year — Capstone & Career Launch',focus:'Deliver your capstone project and transition into industry.',steps:['Senior Capstone I & II — design, build, and present a full software system','Advanced Elective — Compilers, Distributed Systems, or Deep Learning','Technical Interview Prep — LeetCode, system design, mock interviews','Portfolio polish — clean GitHub, deploy at least 2 live projects','Apply to full-time roles by October; attend career fairs each semester','Goal: graduate with 120 credits, a job offer, and a public portfolio'],tags:['Capstone','System Design','Interviews','Deployment','Leadership']}},biz:{title:'Business Administration',1:{label:'Freshman Year — Business Foundations',focus:'Understand the landscape of business and develop core communication skills.',steps:['Introduction to Business Administration — industry overview, career paths','Microeconomics — supply/demand, market structures, consumer theory','Business Writing & Communication — memos, reports, professional email','Introduction to Accounting — basic financial statements, debits & credits','Join a business student organization (e.g., DECA, Enactus, or BPA)','Goal: explore all business disciplines; complete 30+ credits'],tags:['Economics','Accounting','Communication','Business Basics']},2:{label:'Sophomore Year — Functional Core',focus:'Master the four pillars of business.',steps:['Financial Accounting — income statement, balance sheet, cash flow analysis','Marketing Principles — 4Ps, consumer behavior, market segmentation','Organizational Behavior — leadership, motivation, team dynamics','Business Statistics — data interpretation, regression, decision-making','Case competition participation — apply classroom knowledge to real problems','Goal: declare concentration; pursue a summer internship; 60+ credits'],tags:['Finance','Marketing','Statistics','Strategy','Excel']},3:{label:'Junior Year — Strategy & Specialization',focus:'Apply analytical thinking to complex business decisions.',steps:['Corporate Finance — capital structure, NPV, risk analysis, valuation','Operations Management — process design, supply chain, quality control','Business Law & Ethics — contracts, liability, regulatory compliance','Concentration electives — Finance, Marketing, Management, or Entrepreneurship','Internship at a corporation or consulting firm over the summer','Goal: 90+ credits; refine your LinkedIn and resume'],tags:['Valuation','Supply Chain','Business Law','Consulting','Leadership']},4:{label:'Senior Year — Capstone & Career Transition',focus:'Integrate all learning into a strategic capstone.',steps:['Strategic Management Capstone — analyze and present a real business case','Global Business & International Trade — cross-cultural management','Advanced elective — Entrepreneurship, Investment Banking, or Digital Marketing','Networking — alumni events, informational interviews, recruiting cycles','Finalize job offers before May; prepare for MBA programs if applicable','Goal: graduate with 120 credits, a full-time role or accepted to grad school'],tags:['Strategy','Capstone','Global Business','Networking','MBA Prep']}},is:{title:'Information Systems',1:{label:'Freshman Year — Technology & Business Foundations',focus:'Understand how technology and business intersect.',steps:['Introduction to Information Systems — IS role in organizations','Business Computing — spreadsheets, databases, productivity tools','Technical Writing — documenting systems, writing user stories','Principles of Management — planning, organizing, leading, controlling','Get comfortable with Microsoft Office Suite and basic SQL queries','Goal: understand the IS landscape; complete 30+ credits'],tags:['SQL basics','Excel','IS Fundamentals','Management','Technical Writing']},2:{label:'Sophomore Year — Data & Infrastructure',focus:'Build hands-on skills in databases and networking.',steps:['Database Management Systems — ERDs, relational design, advanced SQL','Networking Fundamentals — OSI model, TCP/IP, LAN/WAN, subnetting','IT Project Management — Agile, Scrum, PMBOK basics','Business Analysis — requirements gathering, process modeling','Build a small database-backed web app as a portfolio project','Goal: 60+ credits; apply for IT helpdesk or junior analyst internship'],tags:['SQL','Networking','Agile','BPMN','Business Analysis']},3:{label:'Junior Year — Security, Systems & Integration',focus:'Tackle enterprise-level systems and security.',steps:['Network Security — firewalls, VPNs, threat modeling, cybersecurity frameworks','Enterprise Systems (ERP) — SAP/Oracle basics, business process integration','Web Application Development — HTML/CSS/JS, REST APIs, backend basics','Systems Analysis & Design — SDLC, UML diagrams, prototyping','Summer internship in IT, systems administration, or business analysis','Goal: 90+ credits; pursue CompTIA Security+ or AWS Cloud Practitioner cert'],tags:['Cybersecurity','ERP','REST APIs','UML','Cloud','CompTIA']},4:{label:'Senior Year — Strategy, Governance & Career Launch',focus:'Lead IS initiatives and position yourself for IT management.',steps:['IS Strategy & Governance — IT alignment, COBIT, risk management frameworks','Cloud Architecture & Solutions — AWS/Azure deployment, cloud security','Senior Capstone — design and present an enterprise IS solution','Elective — Data Warehousing, Cybersecurity Management, or Digital Transformation','Prepare for roles: Business Analyst, Systems Analyst, IT Consultant, PM','Goal: graduate with 120 credits; certifications in cloud or project management'],tags:['COBIT','Cloud Architecture','Capstone','IT Governance','Consulting']}},dae:{title:'Data Analytics Engineering',1:{label:'Freshman Year — Data & Math Foundations',focus:'Develop the quantitative and programming skills that underpin all analytics.',steps:['Foundations of Data Analytics — data types, collection methods, visualization','Statistics I — descriptive stats, probability distributions, hypothesis testing','Python for Data — pandas, NumPy, Jupyter notebooks, data manipulation','Introduction to Databases — relational model, basic SQL for analytics','Start a personal data project (e.g., analyze a public dataset on Kaggle)','Goal: be comfortable with Python and SQL; complete 30+ credits'],tags:['Python','Statistics','SQL','pandas','NumPy','Kaggle']},2:{label:'Sophomore Year — Analysis & Modeling',focus:'Apply statistical methods and build your first predictive models.',steps:['Statistics II — regression analysis, ANOVA, confidence intervals','Machine Learning I — supervised learning, classification, decision trees, scikit-learn','SQL & Data Wrangling — joins, window functions, CTEs, data cleaning pipelines','Data Visualization — Tableau, Matplotlib, storytelling with data principles','Kaggle competition entry or campus data challenge — build your portfolio','Goal: 60+ credits; apply for data analyst or research assistant internship'],tags:['scikit-learn','Regression','Tableau','Data Cleaning','Visualization']},3:{label:'Junior Year — Engineering at Scale',focus:'Build production-grade data pipelines.',steps:['Big Data Engineering — Hadoop, Spark, distributed computing, cloud storage','Advanced Machine Learning — ensemble methods, neural networks, model tuning','Natural Language Processing — text preprocessing, embeddings, sentiment analysis','Data Pipeline & ETL — Airflow, dbt, data warehouse design (Snowflake/BigQuery)','Summer internship at a data-driven company; contribute to a real ML product','Goal: 90+ credits; publish an end-to-end ML project on GitHub'],tags:['Spark','NLP','ETL','Airflow','BigQuery','Deep Learning']},4:{label:'Senior Year — Production ML & Career Launch',focus:'Deploy models, master MLOps, and transition into a data engineering role.',steps:['Data Science Capstone — full pipeline from raw data to deployed model','MLOps & Deployment — Docker, model serving, CI/CD for ML, monitoring drift','Advanced Elective — Computer Vision, Recommender Systems, or A/B Testing','Portfolio: 3 end-to-end projects with documented code on GitHub/Kaggle','Target roles: Data Scientist, ML Engineer, Analytics Engineer, Data Engineer','Goal: graduate with 120 credits; AWS ML Specialty or Google Data Engineer cert'],tags:['MLOps','Docker','Capstone','Model Deployment','A/B Testing','Certifications']}}};
+const SCHEDS={cs:{spring:['Algorithm Design (3cr)','Database Systems (3cr)','Software Engineering (3cr)','Technical Writing (3cr)','CS Elective (3cr)'],summer:['Software Dev Internship','Open Source Contribution Project'],fall:['Operating Systems (3cr)','Computer Networks (3cr)','Web Development (3cr)','AI Foundations (3cr)','Capstone Prep (3cr)']},biz:{spring:['Financial Accounting (3cr)','Marketing Principles (3cr)','Microeconomics (3cr)','Business Communication (3cr)','Elective (3cr)'],summer:['Business Internship','Case Competition Workshop'],fall:['Corporate Finance (3cr)','Business Ethics (3cr)','Operations Mgmt (3cr)','Organizational Behavior (3cr)','Capstone (3cr)']},is:{spring:['Intro to IS (3cr)','Database Management (3cr)','IT Project Mgmt (3cr)','Business Analysis (3cr)','Elective (3cr)'],summer:['IT Internship','Cloud Certification Prep'],fall:['Network Security (3cr)','Web Applications (3cr)','Systems Analysis (3cr)','Enterprise Systems (3cr)','Capstone Prep (3cr)']},dae:{spring:['Foundations of Analytics (3cr)','Statistics (3cr)','SQL & Data Wrangling (3cr)','Python for Data (3cr)','Elective (3cr)'],summer:['Analytics Internship','Kaggle Competition Project'],fall:['Machine Learning (3cr)','Predictive Analytics (3cr)','Data Visualization (3cr)','Big Data Engineering (3cr)','Capstone (3cr)']}};
+
+function genPlan(){
+  const m=document.getElementById('majSel').value;const yr=parseInt(document.getElementById('yrSel').value);
+  if(!m){showToast('Please select a major first.','err');return;}
+  const major=PLANS[m];const yp=major[yr];
+  document.getElementById('planTit').textContent=major.title+' — '+yp.label;
+  document.getElementById('planUl').innerHTML='<li style="font-style:italic;color:var(--slate);border-bottom:1px solid rgba(10,143,130,.15);padding-bottom:6px;margin-bottom:4px">🎯 Focus: '+yp.focus+'</li>'+yp.steps.map(s=>'<li>'+s+'</li>').join('');
+  document.getElementById('planTags').innerHTML=yp.tags.map(t=>'<span class="tag">'+t+'</span>').join('');
+  document.getElementById('planRp').classList.add('show');showToast('✓ Study plan generated');
+}
+function buildSched(){
+  const m=document.getElementById('majSel').value;const sem=document.getElementById('semSel').value;
+  const load=document.getElementById('loadSel').value;const mode=document.getElementById('modeSel').value;
+  if(!m){showToast('Select a major in the Study Plan section first.','err');return;}
+  const all=SCHEDS[m][sem];const n=load==='full'?5:load==='part'?3:2;
+  const shown=all.slice(0,n);const semLabel=sem.charAt(0).toUpperCase()+sem.slice(1);
+  document.getElementById('schedTit').textContent=`${semLabel} — ${PLANS[m].title} (${mode})`;
+  document.getElementById('schedUl').innerHTML=shown.map((c,i)=>`<li class="sch-item"><div class="sch-num">${i+1}</div><span style="flex:1">${c}</span><span class="sch-badge">${mode}</span></li>`).join('');
+  document.getElementById('schedRp').classList.add('show');updStats();showToast('✓ Schedule built');
+}
+function updStats(){
+  const cr=parseInt(document.getElementById('creds').value)||0;
+  document.getElementById('sCreds').textContent=cr;
+  const pct=Math.min(Math.round(cr/120*100),100);
+  document.getElementById('sProg').textContent=pct+'%';
+  document.getElementById('credTrend').textContent=cr>0?`${Math.max(0,120-cr)} credits remaining`:'';
+  document.getElementById('progTrend').textContent=cr>0?`${pct}% of 120 cr required`:'';
+  document.getElementById('degPct').textContent=pct+'%';
+  document.getElementById('degFill').style.width=pct+'%';
+  document.getElementById('degEarned').textContent=cr;
+  document.getElementById('degLeft').textContent=Math.max(0,120-cr);
+}
+function exportPlan(){
+  const m=document.getElementById('majSel').value;const yr=parseInt(document.getElementById('yrSel').value);
+  if(!m){showToast('Generate a plan first.','err');return;}
+  const major=PLANS[m];const yp=major[yr];const sep='='.repeat(44);
+  const txt='EDUADVISOR — STUDY PLAN\n'+sep+'\n'+major.title+'\n'+yp.label+'\n\nFocus: '+yp.focus+'\n\nCourses & Milestones:\n'+yp.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nKey Skills: '+yp.tags.join(', ')+'\n\nGenerated: '+new Date().toLocaleDateString()+'\n© 2026 EduAdvisor.';
+  const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='study-plan-yr'+yr+'.txt';a.click();showToast('✓ Plan exported');
+}
+function resetAll(){
+  if(!confirm('Reset all saved GPA data?'))return;
+  grades=[];localStorage.removeItem('edu_grades');recalc();renderLog();
+  document.getElementById('planRp').classList.remove('show');document.getElementById('schedRp').classList.remove('show');
+  document.getElementById('creds').value='';updStats();showToast('Data cleared.');
+}
+function loadProfile(){
+  const name=localStorage.getItem('username')||'—';const email=localStorage.getItem('userEmail')||'';
+  const major=localStorage.getItem('userMajor')||'';const year=localStorage.getItem('userYear')||'Freshman';
+  const init=(name[0]||'S').toUpperCase();
+  ['navAvatar','pdAvatar','profileAvatarBig'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=init;});
+  document.getElementById('navUname').textContent=name;
+  document.getElementById('pdName').textContent=name;
+  document.getElementById('pdEmail').textContent=email||'No email set';
+  document.getElementById('pdMajor').textContent=major||'';
+  document.getElementById('profileFullname').textContent=name;
+  document.getElementById('profileMajorDisplay').textContent=(major||'No major set')+(year?' · '+year:'');
+  document.getElementById('psMajor').textContent=major?major.split(' ').map(w=>w[0]).join('').slice(0,4):'—';
+  document.getElementById('psYear').textContent=year.replace('Freshman','Fr.').replace('Sophomore','So.').replace('Junior','Jr.').replace('Senior','Sr.');
+  document.getElementById('peName').value=name!=='—'?name:'';
+  document.getElementById('peEmail').value=email;
+  document.getElementById('peMajor').value=major;
+  document.getElementById('peYear').value=year;
+  document.getElementById('navProfile').style.display='flex';
+  document.getElementById('profileCard').style.display='block';
+  document.getElementById('navNotifWrap').style.display='flex';
+}
+function toggleEditProfile(){
+  const ed=document.getElementById('profileEdit');ed.style.display=ed.style.display==='none'?'block':'none';
+}
+function saveProfile(){
+  const name=document.getElementById('peName').value.trim();if(!name){showToast('Please enter a display name.','err');return;}
+  localStorage.setItem('username',name);localStorage.setItem('userEmail',document.getElementById('peEmail').value.trim());
+  localStorage.setItem('userMajor',document.getElementById('peMajor').value);localStorage.setItem('userYear',document.getElementById('peYear').value);
+  loadProfile();toggleEditProfile();showToast('✓ Profile saved');
+}
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded',function(){
+  const loggedIn=localStorage.getItem('loggedIn')==='true';
+  const username=localStorage.getItem('username')||'Student';
+  const now=new Date();const h=now.getHours();
+  document.getElementById('tGreet').textContent=h<12?'morning':h<17?'afternoon':'evening';
+  document.getElementById('dateStr').textContent=now.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'long',day:'numeric'});
+  renderNotifs();renderCal();searchCourses();
+  if(loggedIn){
+    document.getElementById('guestView').style.display='none';
+    document.getElementById('dashView').style.display='block';
+    document.getElementById('dName').textContent=username;
+    document.getElementById('navAuth').style.display='none';
+    document.getElementById('heroCta').innerHTML='<a href="#dashView" onclick="document.getElementById(\'dashView\').scrollIntoView({behavior:\'smooth\'});return false" class="btn btn-gold btn-lg">Go to Dashboard ↓</a>';
+    recalc();renderLog();loadProfile();
+  }
+});
+</script>
+</body>
+</html>
